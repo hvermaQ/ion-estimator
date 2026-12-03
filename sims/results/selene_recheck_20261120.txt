@@ -1,0 +1,1 @@
+2026-11-20 recheck of the outlier point of selene_check_20261120_124155 (d=3 X, gamma=0, f=0.1 Hz, tau=33 ms, gen3 scaled to p_2q=2e-3), fresh seeds 9100000: Selene 970/80000 = 0.0121, Stim 46740/4000000 = 0.0117, z = +1.13

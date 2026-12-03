@@ -1,0 +1,91 @@
+experiment: 15-to-1 fault counting (docs/simulation_plan.md, experiment 7)
+circuit: RM(1,4) state by four CNOT layers on 16 patches, T on patches 0-14, X readout,
+  four checks
+method: every single patch error (X or Z, after each step) classed with T replaced
+  by nothing and by S; worse outcome taken
+limits:
+- 'first order: one patch error per attempt'
+- the circuit is this package's construction of the transversal 15-to-1, not checked
+  gate by gate against Wan's figure
+- the Y-basis readout phase is counted with the measure step
+provenance:
+  date: '2026-11-15'
+  commit: '5380698'
+c_out:
+  value: 0.7499999999999999
+  of: 16
+  estimator_bound: 16
+c_rej:
+  value: 10.75
+  of: 16
+  estimator_bound: 0
+rounds_per_step:
+  encode1: 3.0
+  encode2: 3.0
+  encode3: 3.0
+  encode4: 3.0
+  consume: 3.0
+  measure: 3.0
+by_step:
+  encode1:
+    harmful: 0.03125
+    rejected: 0.46875
+    harmless: 0.5
+  encode2:
+    harmful: 0.03125
+    rejected: 0.71875
+    harmless: 0.25
+  encode3:
+    harmful: 0.03125
+    rejected: 0.96875
+    harmless: 0.0
+  encode4:
+    harmful: 0.0625
+    rejected: 0.9375
+    harmless: 0.0
+  consume:
+    harmful: 0.0625
+    rejected: 0.46875
+    harmless: 0.46875
+  measure:
+    harmful: 0.0625
+    rejected: 0.46875
+    harmless: 0.46875
+harmful_faults:
+- step: consume
+  patch: 15
+  error: X
+  output_patch: true
+- step: consume
+  patch: 15
+  error: Z
+  output_patch: true
+- step: encode1
+  patch: 15
+  error: Z
+  output_patch: true
+- step: encode2
+  patch: 15
+  error: Z
+  output_patch: true
+- step: encode3
+  patch: 15
+  error: Z
+  output_patch: true
+- step: encode4
+  patch: 15
+  error: X
+  output_patch: true
+- step: encode4
+  patch: 15
+  error: Z
+  output_patch: true
+- step: measure
+  patch: 15
+  error: X
+  output_patch: true
+- step: measure
+  patch: 15
+  error: Z
+  output_patch: true
+decoders: {}

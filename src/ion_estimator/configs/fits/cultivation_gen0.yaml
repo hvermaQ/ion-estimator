@@ -1,0 +1,97 @@
+experiment: cultivation, first stage (docs/simulation_plan.md, experiment 8)
+noise: gen0
+source: Gidney, Shutty, Jones 2024, Zenodo record 13777072, circuits with our noise
+  (sims/renoise.py)
+covers: injection and cultivation at d1 = 3, every shot with a fired check discarded;
+  S in place of T
+not_covered:
+- the second stage (escape into a large code) and its decoding
+- d1 = 5
+t_wait: 0.0
+provenance:
+  date: '2026-11-15'
+  commit: '5380698'
+  p_sampled:
+  - 0.003
+  - 0.005
+  - 0.007
+decoders:
+  none:
+    unitary:
+      sampled:
+      - p: 0.003
+        shots: 200000000
+        discard: 0.304611675
+        kept: 139077665
+        errors: 30
+      - p: 0.005
+        shots: 200000000
+        discard: 0.45417803
+        kept: 109164394
+        errors: 126
+      - p: 0.007
+        shots: 200000000
+        discard: 0.571597545
+        kept: 85680491
+        errors: 286
+      error_constant:
+        value: 9.44665378705814
+        rel_err: 0.047565149415449405
+        law: error = C * p_2q^3
+      at_generation:
+        p_2q: 0.00079
+        discard: 0.091007
+        attempts: 1.1001184827605934
+        error_extrapolated: 4.657568736517358e-09
+    bell:
+      sampled:
+      - p: 0.003
+        shots: 200000000
+        discard: 0.294707135
+        kept: 141058573
+        errors: 89
+      - p: 0.005
+        shots: 200000000
+        discard: 0.441294115
+        kept: 111741177
+        errors: 262
+      - p: 0.007
+        shots: 108566050
+        discard: 0.5574268567383635
+        kept: 48048418
+        errors: 320
+      error_constant:
+        value: 19.587331433282976
+        rel_err: 0.038604571824109146
+        law: error = C * p_2q^3
+      at_generation:
+        p_2q: 0.00079
+        discard: 0.087952
+        attempts: 1.0964335210427523
+        error_extrapolated: 9.657318302534404e-09
+    teleport:
+      sampled:
+      - p: 0.003
+        shots: 200000000
+        discard: 0.403498045
+        kept: 119300391
+        errors: 84
+      - p: 0.005
+        shots: 200000000
+        discard: 0.57735984
+        kept: 84528032
+        errors: 297
+      - p: 0.007
+        shots: 127928866
+        discard: 0.7006395100852375
+        kept: 38296848
+        errors: 383
+      error_constant:
+        value: 28.377294110309567
+        rel_err: 0.03617873026462108
+        law: error = C * p_2q^3
+      at_generation:
+        p_2q: 0.00079
+        discard: 0.1271185
+        attempts: 1.1456308788764569
+        error_extrapolated: 1.3991112710852918e-08

@@ -1,0 +1,66 @@
+# Same as default.yaml (cultivation), on the tiled chip (v1.2, design decisions 27-33).
+# Factories in factory tiles that deliver magic states (decision 30).
+
+name: tiled_factory_tiles
+
+error_budget: {value: 0.01, unit: "", provenance: chosen, source: "1% total failure probability"}
+# One budget (decision 37): a point is accepted if P_mem + P_T + P_Y <= error_budget - P_syn;
+# the synthesis total P_syn is scanned (scan.synthesis_share).
+
+factory:
+  type: cultivation          # or: distillation
+  c_inj: {value: 1.0, unit: "", provenance: chosen, source: "decision 51b: injected T error = c_inj x p_2q; Li 2015 reports ~0.4 post-selected"}
+  variant: sahay             # cultivation: sahay or gsj
+  check_distance: {value: 3, unit: "", provenance: chosen, source: "Sahay et al. arXiv:2509.05212"}
+  # No paper publishes a per-attempt round count, and escape into a distance-d patch of our size is
+  # unpublished. Both values are estimates from the stage structure of Sahay et al. (arXiv:2509.05212):
+  # an attempt = injection + one fold-transversal check + r1 = 2 stabilizer rounds (~4 rounds);
+  # escape uses r_mid = 5 rounds at the intermediate distance.
+  rounds_per_attempt: {value: 4, unit: rounds, provenance: chosen, source: "estimate from Sahay et al. stage structure (injection, check, r1 = 2)"}
+  escape_rounds:      {value: 5, unit: rounds, provenance: chosen, source: "Sahay et al.: r_mid = 5 rounds during escape"}
+  # distillation only:
+  levels: 1
+  # level_distances: [5]     # distances of the lower levels, lowest first; top level uses d
+
+rotation_synthesis: ross_selinger   # or: beverland
+
+gadgets:
+  rounds_per_cnot: {value: 1, unit: rounds, provenance: chosen, source: "Zhou et al."}
+  n_buf:           {value: 1, unit: rounds, provenance: chosen, source: "Turner et al."}
+  k:               {value: 3, unit: rounds, provenance: chosen, source: "Turner et al. n_sep"}
+  alpha_th:        {value: 0.1666666667, unit: "", provenance: chosen, source: "Zhou et al.; needs an ion fit"}
+
+max_stock:
+  T: {value: 2, unit: patches, provenance: chosen, source: "placeholder"}
+  Y: {value: 2, unit: patches, provenance: chosen, source: "placeholder"}
+
+scheduling_policy: critical_path
+zone_residency: true                # patches in the zone's next visit stay there: no unload, reload or
+                                    # post-transport cooling (decision 34); false = the v1.1 behaviour
+just_in_time: true                  # factories start a state only when demand is forecast within
+                                    # its lead time (decision 38); false = every unit always producing
+s_correction_policy: alternate      # alternate: every other T gadget needs its S (expected value);
+                                    # always: every one (worst case); random: each draws it with p = 1/2
+factory_output: expected            # expected: every state takes the mean rounds; random: each attempt
+                                    # is drawn pass/fail (Quration's cultivation model)
+sampling:                           # used only when something above is random (configs/model/random.yaml)
+  seeds: 20                         # runs per point; runtime and errors are means, spread reported
+  base_seed: 0
+measure_all_at_end: true
+layout_model:                       # v1.2 tiled chip (design decisions 27-33)
+  route_model: routed                # flat: v1.1's trip formula (d·√N hops, junctions_per_trip);
+                                    # routed: routes on the tiled chip (v1.2 scheduler, tiled.py)
+  helper_placement: factory_tiles       # per_tile: each tile has its own factories and Y preparation;
+                                    # factory_tiles: some tiles hold only factories (scan.factory_tiles)
+  placement_window: all             # upcoming operations used for placement decisions; all = whole circuit
+
+scan:
+  # d up to 15: the largest distance whose two patches fit the very optimistic 1,000-ion zone.
+  # Distances that do not fit a file's zone are rejected before scheduling, so they cost nothing.
+  d: [3, 5, 7, 9, 11, 13, 15]
+  # Factory counts widened from [1, 2, 3] (2026-11-11): with one to three factories most points were
+  # factory-limited and the frontier stopped short.
+  F_T: [1, 2, 3, 5, 8]
+  F_Y: [1, 2]
+  factory_tiles: [1, 2]             # only with layout_model.helper_placement: factory_tiles
+  synthesis_share: [0.1, 0.3333333333333333, 0.5]   # P_syn / error_budget tried when rotations exist (decision 48)

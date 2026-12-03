@@ -1,0 +1,128 @@
+experiment: CNOT chains over three patches (docs/simulation_plan.md, experiment 4)
+noise: gen0
+steps: 3d
+bases: Z + X
+failure: any of the three logical values wrong, per step
+provenance:
+  date: '2026-11-15'
+  commit: '5380698'
+  p_sampled:
+  - 0.001
+  - 0.002
+  - 0.003
+  distances:
+  - 3
+  - 5
+decoders:
+  ordered:
+    reference:
+    - p: 0.001
+      d: 3
+      per_step: 0.0008932904460022262
+      err: 1.3051903146832246e-05
+    - p: 0.001
+      d: 5
+      per_step: 7.745815747012275e-05
+      err: 1.1488353201494375e-06
+    - p: 0.002
+      d: 3
+      per_step: 0.003475584942626342
+      err: 5.5048577925917685e-05
+    - p: 0.002
+      d: 5
+      per_step: 0.0006253656545670561
+      err: 9.036648524238781e-06
+    - p: 0.003
+      d: 3
+      per_step: 0.007711413366635889
+      err: 0.00012297886413511038
+    - p: 0.003
+      d: 5
+      per_step: 0.0020868337486895094
+      err: 2.987319819371048e-05
+    line:
+    - p: 0.001
+      d: 3
+      together: 0.0021335394468831037
+      together_err: 3.049578824955424e-05
+      together_over_reference: 2.3884050886600288
+      pairs: 0.011925611459173924
+      pairs_over_together: 5.58959032915754
+    - p: 0.001
+      d: 5
+      together: 0.0003297027650005502
+      together_err: 4.793560318865952e-06
+      together_over_reference: 4.256527340296256
+      pairs: 0.0301438368536473
+      pairs_over_together: 91.4273098486056
+    - p: 0.002
+      d: 3
+      together: 0.00848037596634399
+      together_err: 0.00013598885588891505
+      together_over_reference: 2.4399852417175434
+      pairs: 0.026650720962425323
+      pairs_over_together: 3.1426343676499555
+    - p: 0.002
+      d: 5
+      together: 0.0025239060861340645
+      together_err: 3.775583158545033e-05
+      together_over_reference: 4.035888552084585
+      pairs: 0.05890089327689352
+      pairs_over_together: 23.337196895116495
+    - p: 0.003
+      d: 3
+      together: 0.019855628407652204
+      together_err: 0.0003229672618328665
+      together_over_reference: 2.57483647466745
+      pairs: 0.04839381923160557
+      pairs_over_together: 2.437284695202846
+    - p: 0.003
+      d: 5
+      together: 0.008415835647046566
+      together_err: 0.00012542440211868772
+      together_over_reference: 4.032825160284831
+      pairs: 0.10857087635692264
+      pairs_over_together: 12.900783821155569
+    fanout:
+    - p: 0.001
+      d: 3
+      together: 0.0020713464255240344
+      together_err: 3.016123241455544e-05
+      together_over_reference: 2.318782692453505
+      pairs: 0.002110565392877628
+      pairs_over_together: 1.018934045445185
+    - p: 0.001
+      d: 5
+      together: 0.00030735285718369587
+      together_err: 4.446190856311321e-06
+      together_over_reference: 3.9679856482804716
+      pairs: 0.00031575855441129397
+      pairs_over_together: 1.027348687448753
+    - p: 0.002
+      d: 3
+      together: 0.008459845653382314
+      together_err: 0.00013563718986036764
+      together_over_reference: 2.4340782323074492
+      pairs: 0.0081707917248946
+      pairs_over_together: 0.9658322456069693
+    - p: 0.002
+      d: 5
+      together: 0.0024797259830973695
+      together_err: 3.7563531103612165e-05
+      together_over_reference: 3.9652417189653577
+      pairs: 0.002546484781256686
+      pairs_over_together: 1.0269218448386501
+    - p: 0.003
+      d: 3
+      together: 0.019881340200812392
+      together_err: 0.0003247499733328957
+      together_over_reference: 2.5781707263717397
+      pairs: 0.020143610856004635
+      pairs_over_together: 1.013191799574031
+    - p: 0.003
+      d: 5
+      together: 0.008318583367036725
+      together_err: 0.00012144559645798534
+      together_over_reference: 3.9862223678626205
+      pairs: 0.008282259886757848
+      pairs_over_together: 0.9956334535970617

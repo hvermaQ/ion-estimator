@@ -1,0 +1,17 @@
+# Optional: the Selene cross-check only (sims/selene_check.py, sims/tests/external/test_selene.py); not needed
+# for the run queues. Python 3.13.5. From the repository root:
+#     python3 -m venv .venv-selene
+#     .venv-selene/bin/pip install -r sims/requirements-selene.txt
+#     .venv-selene/bin/pip install --no-deps -e .
+guppylang==1.1.1
+hugr==0.18.8
+numpy==2.5.5
+PyMatching==2.4.0
+pytest==9.2.0
+pytket==2.18.5
+PyYAML==6.0.3
+scipy==1.18.1
+selene-core==0.3.4
+selene-sim==0.3.2
+sinter==1.16.0
+stim==1.16.0

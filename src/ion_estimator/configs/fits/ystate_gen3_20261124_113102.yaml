@@ -1,0 +1,805 @@
+experiment: in-place Y basis (docs/simulation_plan.md, experiment 9)
+noise: gen3
+source: Gidney 2023, Zenodo record 7487893, circuits with our noise (sims/renoise.py)
+provenance:
+  date: '2026-11-24'
+  commit: 1a6715b
+  p_sampled:
+  - 0.001
+  - 0.002
+  - 0.003
+  distances:
+  - 3
+  - 5
+  - 7
+  rb:
+  - 0
+  - 1
+  - 2
+  - 4
+decoders:
+  correlated:
+    points:
+    - p: 0.001
+      d: 3
+      rb: 0
+      error_Y: 0.0027603703473902644
+      error_memory: 0.0008437410814410572
+      excess: 0.001916629265949207
+      assumed_rounds: 3
+      rounds_equivalent: 3.407376933707656
+    - p: 0.001
+      d: 3
+      rb: 1
+      error_Y: 0.00291252107649805
+      error_memory: 0.0008437410814410572
+      excess: 0.0020687799950569927
+      assumed_rounds: 3
+      rounds_equivalent: 3.6778699779385735
+    - p: 0.001
+      d: 3
+      rb: 2
+      error_Y: 0.0030550628171553294
+      error_memory: 0.0008437410814410572
+      excess: 0.002211321735714272
+      assumed_rounds: 3
+      rounds_equivalent: 3.931280195467321
+    - p: 0.001
+      d: 3
+      rb: 4
+      error_Y: 0.0031053635416973813
+      error_memory: 0.0008437410814410572
+      excess: 0.002261622460256324
+      assumed_rounds: 3
+      rounds_equivalent: 4.020704650993668
+    - p: 0.001
+      d: 5
+      rb: 0
+      error_Y: 0.0007468167867983702
+      error_memory: 6.4975e-05
+      excess: 0.0006818417867983703
+      assumed_rounds: 4
+      rounds_equivalent: 26.23477440547789
+    - p: 0.001
+      d: 5
+      rb: 1
+      error_Y: 0.0002697959762358308
+      error_memory: 6.4975e-05
+      excess: 0.00020482097623583082
+      assumed_rounds: 4
+      rounds_equivalent: 7.880760917115461
+    - p: 0.001
+      d: 5
+      rb: 2
+      error_Y: 0.0002141287044132033
+      error_memory: 6.4975e-05
+      excess: 0.00014915370441320332
+      assumed_rounds: 4
+      rounds_equivalent: 5.738888203663076
+    - p: 0.001
+      d: 5
+      rb: 4
+      error_Y: 0.00020331780086993588
+      error_memory: 6.4975e-05
+      excess: 0.0001383428008699359
+      assumed_rounds: 4
+      rounds_equivalent: 5.322924235087953
+    - p: 0.001
+      d: 7
+      rb: 0
+      error_Y: 0.00044036247997176396
+      error_memory: 4.6499999999999995e-06
+      excess: 0.000435712479971764
+      assumed_rounds: 5
+      rounds_equivalent: 327.95563008627397
+    - p: 0.001
+      d: 7
+      rb: 1
+      error_Y: 6.24e-05
+      error_memory: 4.6499999999999995e-06
+      excess: 5.775e-05
+      assumed_rounds: 5
+      rounds_equivalent: 43.46774193548387
+    - p: 0.001
+      d: 7
+      rb: 2
+      error_Y: 1.87e-05
+      error_memory: 4.6499999999999995e-06
+      excess: 1.4050000000000001e-05
+      assumed_rounds: 5
+      rounds_equivalent: 10.575268817204302
+    - p: 0.001
+      d: 7
+      rb: 4
+      error_Y: 1.335e-05
+      error_memory: 4.6499999999999995e-06
+      excess: 8.7e-06
+      assumed_rounds: 5
+      rounds_equivalent: 6.548387096774194
+    - p: 0.002
+      d: 3
+      rb: 0
+      error_Y: 0.008979664884454487
+      error_memory: 0.002510106866623315
+      excess: 0.0064695580178311726
+      assumed_rounds: 3
+      rounds_equivalent: 3.866105127149976
+    - p: 0.002
+      d: 3
+      rb: 1
+      error_Y: 0.008602575616295908
+      error_memory: 0.002510106866623315
+      excess: 0.006092468749672593
+      assumed_rounds: 3
+      rounds_equivalent: 3.6407625691262298
+    - p: 0.002
+      d: 3
+      rb: 2
+      error_Y: 0.00867461731542053
+      error_memory: 0.002510106866623315
+      excess: 0.006164510448797216
+      assumed_rounds: 3
+      rounds_equivalent: 3.683813544414905
+    - p: 0.002
+      d: 3
+      rb: 4
+      error_Y: 0.008653543205134291
+      error_memory: 0.002510106866623315
+      excess: 0.006143436338510977
+      assumed_rounds: 3
+      rounds_equivalent: 3.6712199907898815
+    - p: 0.002
+      d: 5
+      rb: 0
+      error_Y: 0.003568873003438609
+      error_memory: 0.00045127137019805065
+      excess: 0.0031176016332405583
+      assumed_rounds: 4
+      rounds_equivalent: 17.27121328277666
+    - p: 0.002
+      d: 5
+      rb: 1
+      error_Y: 0.0017848712527743593
+      error_memory: 0.00045127137019805065
+      excess: 0.0013335998825763087
+      assumed_rounds: 4
+      rounds_equivalent: 7.388015120430907
+    - p: 0.002
+      d: 5
+      rb: 2
+      error_Y: 0.001538782315390362
+      error_memory: 0.00045127137019805065
+      excess: 0.0010875109451923114
+      assumed_rounds: 4
+      rounds_equivalent: 6.024706069404717
+    - p: 0.002
+      d: 5
+      rb: 4
+      error_Y: 0.0014504193603802839
+      error_memory: 0.00045127137019805065
+      excess: 0.0009991479901822332
+      assumed_rounds: 4
+      rounds_equivalent: 5.535183794973158
+    - p: 0.002
+      d: 7
+      rb: 0
+      error_Y: 0.002230828400983613
+      error_memory: 6.535e-05
+      excess: 0.002165478400983613
+      assumed_rounds: 5
+      rounds_equivalent: 115.97818520952785
+    - p: 0.002
+      d: 7
+      rb: 1
+      error_Y: 0.0005808953397961812
+      error_memory: 6.535e-05
+      excess: 0.0005155453397961812
+      assumed_rounds: 5
+      rounds_equivalent: 27.61145660729356
+    - p: 0.002
+      d: 7
+      rb: 2
+      error_Y: 0.0002967404095046844
+      error_memory: 6.535e-05
+      excess: 0.00023139040950468439
+      assumed_rounds: 5
+      rounds_equivalent: 12.39275337821569
+    - p: 0.002
+      d: 7
+      rb: 4
+      error_Y: 0.0002242496081717328
+      error_memory: 6.535e-05
+      excess: 0.0001588996081717328
+      assumed_rounds: 5
+      rounds_equivalent: 8.51030801225807
+    - p: 0.003
+      d: 3
+      rb: 0
+      error_Y: 0.01839786062839446
+      error_memory: 0.005118387647951516
+      excess: 0.013279472980442944
+      assumed_rounds: 3
+      rounds_equivalent: 3.8916961435377986
+    - p: 0.003
+      d: 3
+      rb: 1
+      error_Y: 0.017088441368091973
+      error_memory: 0.005118387647951516
+      excess: 0.011970053720140457
+      assumed_rounds: 3
+      rounds_equivalent: 3.5079563751676135
+    - p: 0.003
+      d: 3
+      rb: 2
+      error_Y: 0.016621939639156105
+      error_memory: 0.005118387647951516
+      excess: 0.01150355199120459
+      assumed_rounds: 3
+      rounds_equivalent: 3.3712428939829957
+    - p: 0.003
+      d: 3
+      rb: 4
+      error_Y: 0.015716479695649124
+      error_memory: 0.005118387647951516
+      excess: 0.010598092047697608
+      assumed_rounds: 3
+      rounds_equivalent: 3.1058878625398325
+    - p: 0.003
+      d: 5
+      rb: 0
+      error_Y: 0.009420204909385037
+      error_memory: 0.0014532631949923437
+      excess: 0.007966941714392694
+      assumed_rounds: 4
+      rounds_equivalent: 13.705262993388246
+    - p: 0.003
+      d: 5
+      rb: 1
+      error_Y: 0.005739984444642155
+      error_memory: 0.0014532631949923437
+      excess: 0.0042867212496498115
+      assumed_rounds: 4
+      rounds_equivalent: 7.374302990024452
+    - p: 0.003
+      d: 5
+      rb: 2
+      error_Y: 0.005125289113947395
+      error_memory: 0.0014532631949923437
+      excess: 0.003672025918955051
+      assumed_rounds: 4
+      rounds_equivalent: 6.3168632007060435
+    - p: 0.003
+      d: 5
+      rb: 4
+      error_Y: 0.004874721123710614
+      error_memory: 0.0014532631949923437
+      excess: 0.0034214579287182704
+      assumed_rounds: 4
+      rounds_equivalent: 5.885819479410086
+    - p: 0.003
+      d: 7
+      rb: 0
+      error_Y: 0.006177646584441688
+      error_memory: 0.0003393049702836798
+      excess: 0.005838341614158008
+      assumed_rounds: 5
+      rounds_equivalent: 60.223685000749576
+    - p: 0.003
+      d: 7
+      rb: 1
+      error_Y: 0.002454079523950271
+      error_memory: 0.0003393049702836798
+      excess: 0.002114774553666591
+      assumed_rounds: 5
+      rounds_equivalent: 21.81433101803603
+    - p: 0.003
+      d: 7
+      rb: 2
+      error_Y: 0.0015480894131882363
+      error_memory: 0.0003393049702836798
+      excess: 0.0012087844429045564
+      assumed_rounds: 5
+      rounds_equivalent: 12.4688581680038
+    - p: 0.003
+      d: 7
+      rb: 4
+      error_Y: 0.0012074571517551693
+      error_memory: 0.0003393049702836798
+      excess: 0.0008681521814714895
+      assumed_rounds: 5
+      rounds_equivalent: 8.955166888978411
+    rounds_equivalent_best:
+      3: 3.1058878625398325
+      5: 5.322924235087953
+      7: 6.548387096774194
+  pymatching:
+    points:
+    - p: 0.001
+      d: 3
+      rb: 0
+      error_Y: 0.003006579332695574
+      error_memory: 0.0005184463317952404
+      excess: 0.0024881330009003336
+      assumed_rounds: 3
+      rounds_equivalent: 7.198815523348186
+    - p: 0.001
+      d: 3
+      rb: 1
+      error_Y: 0.0030330635761047337
+      error_memory: 0.0005184463317952404
+      excess: 0.0025146172443094934
+      assumed_rounds: 3
+      rounds_equivalent: 7.275441323700901
+    - p: 0.001
+      d: 3
+      rb: 2
+      error_Y: 0.0028880991542201626
+      error_memory: 0.0005184463317952404
+      excess: 0.0023696528224249223
+      assumed_rounds: 3
+      rounds_equivalent: 6.8560215699263924
+    - p: 0.001
+      d: 3
+      rb: 4
+      error_Y: 0.002826842144670463
+      error_memory: 0.0005184463317952404
+      excess: 0.002308395812875223
+      assumed_rounds: 3
+      rounds_equivalent: 6.678789118485615
+    - p: 0.001
+      d: 5
+      rb: 0
+      error_Y: 0.0010134171361743808
+      error_memory: 7.23e-05
+      excess: 0.0009411171361743808
+      assumed_rounds: 4
+      rounds_equivalent: 32.54208631308371
+    - p: 0.001
+      d: 5
+      rb: 1
+      error_Y: 0.00043074771989078824
+      error_memory: 7.23e-05
+      excess: 0.0003584477198907883
+      assumed_rounds: 4
+      rounds_equivalent: 12.394457810884797
+    - p: 0.001
+      d: 5
+      rb: 2
+      error_Y: 0.000367110362369132
+      error_memory: 7.23e-05
+      excess: 0.00029481036236913205
+      assumed_rounds: 4
+      rounds_equivalent: 10.193995932542602
+    - p: 0.001
+      d: 5
+      rb: 4
+      error_Y: 0.00037927027337975684
+      error_memory: 7.23e-05
+      excess: 0.0003069702733797568
+      assumed_rounds: 4
+      rounds_equivalent: 10.614463118248853
+    - p: 0.001
+      d: 7
+      rb: 0
+      error_Y: 0.000604071745601225
+      error_memory: 7.149999999999999e-06
+      excess: 0.000596921745601225
+      assumed_rounds: 5
+      rounds_equivalent: 292.19945588871155
+    - p: 0.001
+      d: 7
+      rb: 1
+      error_Y: 0.00010972093306640691
+      error_memory: 7.149999999999999e-06
+      excess: 0.00010257093306640691
+      assumed_rounds: 5
+      rounds_equivalent: 50.2095476548845
+    - p: 0.001
+      d: 7
+      rb: 2
+      error_Y: 4.89e-05
+      error_memory: 7.149999999999999e-06
+      excess: 4.1750000000000005e-05
+      assumed_rounds: 5
+      rounds_equivalent: 20.43706293706294
+    - p: 0.001
+      d: 7
+      rb: 4
+      error_Y: 3.8e-05
+      error_memory: 7.149999999999999e-06
+      excess: 3.0850000000000004e-05
+      assumed_rounds: 5
+      rounds_equivalent: 15.101398601398603
+    - p: 0.002
+      d: 3
+      rb: 0
+      error_Y: 0.009410826905493165
+      error_memory: 0.0020580286839376417
+      excess: 0.007352798221555524
+      assumed_rounds: 3
+      rounds_equivalent: 5.359107683198584
+    - p: 0.002
+      d: 3
+      rb: 1
+      error_Y: 0.009104807356430298
+      error_memory: 0.0020580286839376417
+      excess: 0.007046778672492656
+      assumed_rounds: 3
+      rounds_equivalent: 5.136064473365358
+    - p: 0.002
+      d: 3
+      rb: 2
+      error_Y: 0.008979664884454487
+      error_memory: 0.0020580286839376417
+      excess: 0.006921636200516845
+      assumed_rounds: 3
+      rounds_equivalent: 5.04485403036776
+    - p: 0.002
+      d: 3
+      rb: 4
+      error_Y: 0.008929804167835781
+      error_memory: 0.0020580286839376417
+      excess: 0.0068717754838981395
+      assumed_rounds: 3
+      rounds_equivalent: 5.008512906693546
+    - p: 0.002
+      d: 5
+      rb: 0
+      error_Y: 0.005226367192086607
+      error_memory: 0.0005715046675962537
+      excess: 0.004654862524490353
+      assumed_rounds: 4
+      rounds_equivalent: 20.362311930314963
+    - p: 0.002
+      d: 5
+      rb: 1
+      error_Y: 0.0029299804911888374
+      error_memory: 0.0005715046675962537
+      excess: 0.0023584758235925835
+      assumed_rounds: 4
+      rounds_equivalent: 10.316957836548927
+    - p: 0.002
+      d: 5
+      rb: 2
+      error_Y: 0.002735815391935292
+      error_memory: 0.0005715046675962537
+      excess: 0.0021643107243390384
+      assumed_rounds: 4
+      rounds_equivalent: 9.467598635030054
+    - p: 0.002
+      d: 5
+      rb: 4
+      error_Y: 0.0025796397777105213
+      error_memory: 0.0005715046675962537
+      excess: 0.002008135110114268
+      assumed_rounds: 4
+      rounds_equivalent: 8.78442130035646
+    - p: 0.002
+      d: 7
+      rb: 0
+      error_Y: 0.0032695368292185267
+      error_memory: 0.00012879333121785535
+      excess: 0.003140743498000671
+      assumed_rounds: 5
+      rounds_equivalent: 85.3507098469892
+    - p: 0.002
+      d: 7
+      rb: 1
+      error_Y: 0.0011242517402011625
+      error_memory: 0.00012879333121785535
+      excess: 0.0009954584089833071
+      assumed_rounds: 5
+      rounds_equivalent: 27.051900890335492
+    - p: 0.002
+      d: 7
+      rb: 2
+      error_Y: 0.0006862059228491819
+      error_memory: 0.00012879333121785535
+      excess: 0.0005574125916313266
+      assumed_rounds: 5
+      rounds_equivalent: 15.147865594140114
+    - p: 0.002
+      d: 7
+      rb: 4
+      error_Y: 0.0005877857218061686
+      error_memory: 0.00012879333121785535
+      excess: 0.0004589923905883133
+      assumed_rounds: 5
+      rounds_equivalent: 12.473265128469494
+    - p: 0.003
+      d: 3
+      rb: 0
+      error_Y: 0.019431613257857024
+      error_memory: 0.004401293663418826
+      excess: 0.015030319594438199
+      assumed_rounds: 3
+      rounds_equivalent: 5.122466510027072
+    - p: 0.003
+      d: 3
+      rb: 1
+      error_Y: 0.018299177902604675
+      error_memory: 0.004401293663418826
+      excess: 0.01389788423918585
+      assumed_rounds: 3
+      rounds_equivalent: 4.736522475663537
+    - p: 0.003
+      d: 3
+      rb: 2
+      error_Y: 0.018600465707420705
+      error_memory: 0.004401293663418826
+      excess: 0.01419917204400188
+      assumed_rounds: 3
+      rounds_equivalent: 4.839204037446214
+    - p: 0.003
+      d: 3
+      rb: 4
+      error_Y: 0.017982107267023567
+      error_memory: 0.004401293663418826
+      excess: 0.013580813603604741
+      assumed_rounds: 3
+      rounds_equivalent: 4.628461984875421
+    - p: 0.003
+      d: 5
+      rb: 0
+      error_Y: 0.013538303244454373
+      error_memory: 0.0018815293164830102
+      excess: 0.011656773927971363
+      assumed_rounds: 4
+      rounds_equivalent: 15.488429845143768
+    - p: 0.003
+      d: 5
+      rb: 1
+      error_Y: 0.008708942777891478
+      error_memory: 0.0018815293164830102
+      excess: 0.006827413461408468
+      assumed_rounds: 4
+      rounds_equivalent: 9.071627799786821
+    - p: 0.003
+      d: 5
+      rb: 2
+      error_Y: 0.008264700919077548
+      error_memory: 0.0018815293164830102
+      excess: 0.0063831716025945385
+      assumed_rounds: 4
+      rounds_equivalent: 8.48136080936289
+    - p: 0.003
+      d: 5
+      rb: 4
+      error_Y: 0.00817520989024893
+      error_memory: 0.0018815293164830102
+      excess: 0.00629368057376592
+      assumed_rounds: 4
+      rounds_equivalent: 8.362453508736959
+    - p: 0.003
+      d: 7
+      rb: 0
+      error_Y: 0.009288802812649492
+      error_memory: 0.0006633798162495378
+      excess: 0.008625422996399955
+      assumed_rounds: 5
+      rounds_equivalent: 45.50783691019613
+    - p: 0.003
+      d: 7
+      rb: 1
+      error_Y: 0.0046519949901592415
+      error_memory: 0.0006633798162495378
+      excess: 0.0039886151739097035
+      assumed_rounds: 5
+      rounds_equivalent: 21.04398229600747
+    - p: 0.003
+      d: 7
+      rb: 2
+      error_Y: 0.0032750109957308767
+      error_memory: 0.0006633798162495378
+      excess: 0.002611631179481339
+      assumed_rounds: 5
+      rounds_equivalent: 13.778997950016477
+    - p: 0.003
+      d: 7
+      rb: 4
+      error_Y: 0.002864227880485661
+      error_memory: 0.0006633798162495378
+      excess: 0.0022008480642361234
+      assumed_rounds: 5
+      rounds_equivalent: 11.611701224760921
+    rounds_equivalent_best:
+      3: 4.628461984875421
+      5: 8.362453508736959
+      7: 11.611701224760921
+  bposd:
+    points:
+    - p: 0.001
+      d: 3
+      rb: 0
+      error_Y: 0.004495
+      error_memory: 0.001145
+      excess: 0.0033499999999999997
+      assumed_rounds: 3
+      rounds_equivalent: 4.388646288209607
+    - p: 0.001
+      d: 3
+      rb: 1
+      error_Y: 0.004125
+      error_memory: 0.001145
+      excess: 0.00298
+      assumed_rounds: 3
+      rounds_equivalent: 3.903930131004367
+    - p: 0.001
+      d: 3
+      rb: 2
+      error_Y: 0.004025
+      error_memory: 0.001145
+      excess: 0.0028799999999999997
+      assumed_rounds: 3
+      rounds_equivalent: 3.7729257641921397
+    - p: 0.001
+      d: 3
+      rb: 4
+      error_Y: 0.004065
+      error_memory: 0.001145
+      excess: 0.00292
+      assumed_rounds: 3
+      rounds_equivalent: 3.8253275109170306
+    - p: 0.001
+      d: 5
+      rb: 0
+      error_Y: 0.000925
+      error_memory: 0.0001275
+      excess: 0.0007975
+      assumed_rounds: 4
+      rounds_equivalent: 15.637254901960784
+    - p: 0.001
+      d: 5
+      rb: 1
+      error_Y: 0.000375
+      error_memory: 0.0001275
+      excess: 0.0002475
+      assumed_rounds: 4
+      rounds_equivalent: 4.852941176470588
+    - p: 0.001
+      d: 5
+      rb: 2
+      error_Y: 0.000365
+      error_memory: 0.0001275
+      excess: 0.00023749999999999997
+      assumed_rounds: 4
+      rounds_equivalent: 4.656862745098038
+    - p: 0.001
+      d: 5
+      rb: 4
+      error_Y: 0.00037
+      error_memory: 0.0001275
+      excess: 0.00024249999999999999
+      assumed_rounds: 4
+      rounds_equivalent: 4.754901960784313
+    - p: 0.002
+      d: 3
+      rb: 0
+      error_Y: 0.010268756197544495
+      error_memory: 0.0024125
+      excess: 0.007856256197544495
+      assumed_rounds: 3
+      rounds_equivalent: 4.884718879302277
+    - p: 0.002
+      d: 3
+      rb: 1
+      error_Y: 0.00957
+      error_memory: 0.0024125
+      excess: 0.007157500000000001
+      assumed_rounds: 3
+      rounds_equivalent: 4.450259067357513
+    - p: 0.002
+      d: 3
+      rb: 2
+      error_Y: 0.009205
+      error_memory: 0.0024125
+      excess: 0.0067925
+      assumed_rounds: 3
+      rounds_equivalent: 4.223316062176166
+    - p: 0.002
+      d: 3
+      rb: 4
+      error_Y: 0.00903
+      error_memory: 0.0024125
+      excess: 0.0066175
+      assumed_rounds: 3
+      rounds_equivalent: 4.114507772020725
+    - p: 0.002
+      d: 5
+      rb: 0
+      error_Y: 0.00502
+      error_memory: 0.000615
+      excess: 0.004405
+      assumed_rounds: 4
+      rounds_equivalent: 17.90650406504065
+    - p: 0.002
+      d: 5
+      rb: 1
+      error_Y: 0.002735
+      error_memory: 0.000615
+      excess: 0.00212
+      assumed_rounds: 4
+      rounds_equivalent: 8.617886178861788
+    - p: 0.002
+      d: 5
+      rb: 2
+      error_Y: 0.00243
+      error_memory: 0.000615
+      excess: 0.0018149999999999998
+      assumed_rounds: 4
+      rounds_equivalent: 7.378048780487804
+    - p: 0.002
+      d: 5
+      rb: 4
+      error_Y: 0.00231
+      error_memory: 0.000615
+      excess: 0.001695
+      assumed_rounds: 4
+      rounds_equivalent: 6.890243902439024
+    - p: 0.003
+      d: 3
+      rb: 0
+      error_Y: 0.019820180200773377
+      error_memory: 0.004705
+      excess: 0.015115180200773376
+      assumed_rounds: 3
+      rounds_equivalent: 4.818867226601502
+    - p: 0.003
+      d: 3
+      rb: 1
+      error_Y: 0.018067437584524913
+      error_memory: 0.004705
+      excess: 0.013362437584524912
+      assumed_rounds: 3
+      rounds_equivalent: 4.260075744269367
+    - p: 0.003
+      d: 3
+      rb: 2
+      error_Y: 0.017190528355945058
+      error_memory: 0.004705
+      excess: 0.012485528355945057
+      assumed_rounds: 3
+      rounds_equivalent: 3.9805085088028878
+    - p: 0.003
+      d: 3
+      rb: 4
+      error_Y: 0.017701510719415264
+      error_memory: 0.004705
+      excess: 0.012996510719415263
+      assumed_rounds: 3
+      rounds_equivalent: 4.143414682066503
+    - p: 0.003
+      d: 5
+      rb: 0
+      error_Y: 0.012098262727506628
+      error_memory: 0.00215
+      excess: 0.009948262727506627
+      assumed_rounds: 4
+      rounds_equivalent: 11.567747357565846
+    - p: 0.003
+      d: 5
+      rb: 1
+      error_Y: 0.008925
+      error_memory: 0.00215
+      excess: 0.006775000000000001
+      assumed_rounds: 4
+      rounds_equivalent: 7.877906976744187
+    - p: 0.003
+      d: 5
+      rb: 2
+      error_Y: 0.007745
+      error_memory: 0.00215
+      excess: 0.005595
+      assumed_rounds: 4
+      rounds_equivalent: 6.5058139534883725
+    - p: 0.003
+      d: 5
+      rb: 4
+      error_Y: 0.008165
+      error_memory: 0.00215
+      excess: 0.006015
+      assumed_rounds: 4
+      rounds_equivalent: 6.994186046511628
+    rounds_equivalent_best:
+      3: 3.7729257641921397
+      5: 4.656862745098038

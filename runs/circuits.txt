@@ -1,0 +1,37 @@
+# Circuits for runs/run_analyses.sh: one per line, <spec> [key=value ...].
+# Specs: builtin:<name> (see scripts/list_circuits.py), or a .json / .qasm / .ll file (path from the
+# ion-estimator folder). Lines starting with # are ignored.
+
+# primitives
+builtin:toffoli
+builtin:ccz
+builtin:mcx n_controls=4
+builtin:mcz n_controls=3
+
+# Clifford only: sweep and transport cost without magic states
+builtin:ghz n=8
+builtin:bernstein_vazirani n=8
+
+# arithmetic
+builtin:cuccaro_adder n=3
+builtin:qft_adder n=3
+builtin:qk_cdkm_adder n=3
+builtin:qk_draper_adder n=3
+builtin:qk_rgqft_multiplier n=2
+
+# algorithms
+builtin:qft n=4
+builtin:qft n=6 approx_degree=2
+builtin:qpe n_counting=4
+builtin:grover n=3
+builtin:ising_trotter n=4 steps=2
+builtin:hea n=4 layers=2
+
+# scheduler probes
+builtin:random_clifford_t n=6 depth=20
+builtin:t_ladder n_t=20
+builtin:parallel_t n=6 layers=4
+
+# file inputs
+circuits/bell_t.qasm
+circuits/bell_t.ll

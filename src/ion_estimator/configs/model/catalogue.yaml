@@ -1,0 +1,62 @@
+# The factory catalogue (decision 45): every design is tried, pruned by need before scheduling, and the
+# frontier names the design each point used. Otherwise as default.yaml.
+
+name: catalogue
+
+error_budget: {value: 0.01, unit: "", provenance: chosen, source: "1% total failure probability"}
+# One budget (decision 37): a point is accepted if P_mem + P_T + P_Y <= error_budget - P_syn;
+# the synthesis total P_syn is scanned (scan.synthesis_share).
+
+factory:
+  type: cultivation          # the catalogue below overrides the single type
+  c_inj: {value: 1.0, unit: "", provenance: chosen, source: "decision 51b: injected T error = c_inj x p_2q; Li 2015 reports ~0.4 post-selected"}
+  variant: sahay
+  check_distance: {value: 3, unit: "", provenance: chosen, source: "Sahay et al. arXiv:2509.05212"}
+  rounds_per_attempt: {value: 4, unit: rounds, provenance: chosen, source: "estimate from Sahay et al. stage structure (injection, check, r1 = 2)"}
+  escape_rounds:      {value: 5, unit: rounds, provenance: chosen, source: "Sahay et al.: r_mid = 5 rounds during escape"}
+  growth_rounds:      {value: 5, unit: rounds, provenance: chosen, source: "as the cultivation escape; growing a distilled output to d is unpublished"}
+  # 15-to-1 (decision 42): patch errors per round that reach the output (c_out) or fail the check (c_rej).
+  # Bound until derived from Wan's circuit: every error of the 16 patches reaches the output.
+  c_out: {value: 16, unit: "", provenance: chosen, source: "upper bound (decision 42)"}
+  c_rej: {value: 0,  unit: "", provenance: chosen, source: "bound: no patch error is caught (decision 42)"}
+  catalogue:
+    - {design: injection}                # decision 51: injected T state grown to d, no distillation
+    - {design: cultivation, variant: sahay, check_distance: 3}
+    - {design: cultivation, variant: sahay, check_distance: 5}
+    - {design: cultivation, variant: gsj, check_distance: 3}
+    - {design: 15to1}                    # Wan Fig. 5: input patches, conditional S as a Y-basis readout
+    - {design: 15to1_shrink}             # Wan Fig. 11: shrink and measure, no input patches
+    - {design: hybrid, variant: sahay, check_distance: 3, k: [4, 15]}   # k cultivation units -> one 15-to-1
+    - {design: two_level, k: [4, 15]}    # k lower 15-to-1 units -> one upper
+
+rotation_synthesis: ross_selinger
+
+gadgets:
+  rounds_per_cnot: {value: 1, unit: rounds, provenance: chosen, source: "Zhou et al."}
+  n_buf:           {value: 1, unit: rounds, provenance: chosen, source: "Turner et al."}
+  k:               {value: 3, unit: rounds, provenance: chosen, source: "Turner et al. n_sep"}
+  alpha_th:        {value: 0.1666666667, unit: "", provenance: chosen, source: "Zhou et al.; needs an ion fit"}
+
+max_stock:                          # flat model only; on the tiled chip a stored state takes a free slot
+  T: {value: 2, unit: patches, provenance: chosen, source: "placeholder"}
+  Y: {value: 2, unit: patches, provenance: chosen, source: "placeholder"}
+
+scheduling_policy: critical_path
+zone_residency: true
+just_in_time: true
+s_correction_policy: alternate
+factory_output: expected
+sampling:
+  seeds: 20
+  base_seed: 0
+measure_all_at_end: true
+layout_model:
+  route_model: flat
+  helper_placement: per_tile
+  placement_window: all
+
+scan:
+  d: [3, 5, 7, 9, 11, 13, 15]
+  F_T: [1, 2, 3, 5, 8]
+  F_Y: [1, 2]
+  synthesis_share: [0.1, 0.3333333333333333, 0.5]

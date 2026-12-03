@@ -1,0 +1,68 @@
+# Present-day QCCD, from measured systems.
+#
+# Error rates and size: Quantinuum Helios (Ransford et al., arXiv:2511.05465, 2025; 137Ba+).
+# Operation and transport times: Pino et al., "Demonstration of the trapped-ion QCCD computer
+# architecture" (arXiv:2003.01293, Nature 2021; Table 2 transport, Table 3 operations), except the
+# two-qubit gate time and per-gate cooling, which are Helios's. Junction times are not given in either,
+# so they come from the primitive table used by Jones & Murali (arXiv:2510.23519, Table 1, from
+# Gutiérrez et al. 2019).
+#
+# Sanity check: with these values one visit of a d=3 patch takes ~7 ms, comparable to Helios's
+# ~55 ms per depth-1 layer over up to 7 batches (~8 ms per batch).
+#
+# Zone capacity: Helios processes batches of at most 16 qubits, smaller than a d=3 patch (17 ions),
+# so in this architecture today's machine cannot hold a whole patch in its gate zone: every point is
+# rejected as "zone too small". That is a real gap, kept on purpose as the anchor for the roadmap.
+
+name: qccd_2025_measured
+description: Present-day QCCD (Helios-class error rates, Pino et al. operation times)
+date: 2025-11-01
+
+machine:
+  N_max: {value: 1000000, unit: ions, provenance: chosen, source: "assumption: large machine, size not limiting (2026-11-10); Helios has 98 qubits"}
+  S:     {value: 16, unit: ions, provenance: measured, source: "Helios: logic region processes batches of up to 16 qubits"}
+
+layout:
+  # v1.2 tiled chip (design decisions 27, 31, 33). Neither value is published for any machine, so both
+  # are bracketed and results are reported per (G, c), plus the v1.1 reference (G = 1, whole patch as
+  # one crystal), which is what loading the file without a variant gives.
+  # Today's machine is modelled as G = 1 (one logic region); larger G are what-ifs.
+  G:            {value: [1, 4, 16, max], unit: "", provenance: chosen, source: "bracket: number of tiles (gate zones) on the chip; not published (decision 33)"}
+  crystal_ions: {value: [2, 4], unit: ions, provenance: chosen, source: "bracket: ions moved together through a junction; not published (decisions 31, 33)"}
+
+gates:
+  p_1q:         {value: 2.5e-5, unit: "", provenance: measured, source: "Helios: single-qubit average infidelity 2.5(1)e-5"}
+  p_2q:         {value: 7.9e-4, unit: "", provenance: measured, source: "Helios: two-qubit average infidelity 7.9(2)e-4"}
+  t_1q:         {value: 5,   unit: us, provenance: measured, source: "Pino et al. Table 3: single-qubit pi/2 gate 5 us"}
+  t_2q:         {value: 70,  unit: us, provenance: measured, source: "Helios: 2Q gate ~70 us"}
+  # Re-pairing ions between the four CNOT layers: split + combine (Pino, 128 us each) + intrazone shift
+  # (Pino, 58 us) + recooling after each two-qubit gate (Helios, ~300 us).
+  t_reposition: {value: 614, unit: us, provenance: computed, source: "128+128+58 (Pino Table 2) + 300 (Helios post-2Q cooling)"}
+  t_measure:    {value: 120, unit: us, provenance: measured, source: "Pino et al. Table 3: high-fidelity measurement 120 us"}
+  t_reset:      {value: 10,  unit: us, provenance: measured, source: "Pino et al. Table 3: qubit initialization 10 us"}
+
+transport:
+  t_hop:            {value: 58,  unit: us, provenance: measured, source: "Pino et al. Table 2: intrazone shift 58 us"}
+  t_split:          {value: 128, unit: us, provenance: measured, source: "Pino et al. Table 2: split 128 us"}
+  t_merge:          {value: 128, unit: us, provenance: measured, source: "Pino et al. Table 2: combine 128 us"}
+  t_junction_in:    {value: 100, unit: us, provenance: chosen,   source: "Jones & Murali Table 1 (Gutierrez et al. 2019): junction entry 100 us"}
+  t_junction_out:   {value: 100, unit: us, provenance: chosen,   source: "Jones & Murali Table 1 (Gutierrez et al. 2019): junction exit 100 us"}
+  junctions_per_trip: {value: 1, unit: "", provenance: chosen, source: "Helios: storage ring joins the operation regions through a junction"}
+  t_cool:           {value: 2050, unit: us, provenance: computed, source: "Pino et al. Table 3: Doppler 550 + sideband 850 + axial sideband 650 us"}
+
+memory:
+  # Helios reports a linear memory error of 5(1)e-4 per depth-1 transport layer of ~55 ms, i.e.
+  # ~9e-3 per second; an idle error of t/T2 matches that at T2 = 0.055/5e-4 = 110 s. (Pino et al.
+  # measured a spin-echo T2 of 2.0 s on an earlier system without dynamical decoupling.)
+  T2: {value: 110, unit: s, provenance: computed, source: "Helios: memory error 5e-4 per ~55 ms layer"}
+
+decoder:
+  alpha_dec: {value: 2.85e-10, unit: s, provenance: chosen, source: "Khalid et al. arXiv:2511.10633, collision clustering on FPGA"}
+  beta_dec:  {value: 1.2,      unit: "", provenance: chosen, source: "Khalid et al. arXiv:2511.10633, collision clustering on FPGA"}
+  t_comm:    {value: 10, unit: us, provenance: chosen, source: "assumption: 10 us round trip between machine and decoder"}
+  t_compute: {value: 5,  unit: us, provenance: chosen, source: "assumption: classical post-processing, same order as t_comm"}
+
+code:
+  # Uniform circuit-level noise fit; an ion-specific fit is v1.5 work.
+  A:    {value: 0.03, unit: "", provenance: chosen, source: "Fowler et al. PRA 86, 032324 (2012)"}
+  p_th: {value: 0.01, unit: "", provenance: chosen, source: "Fowler et al. PRA 86, 032324 (2012)"}

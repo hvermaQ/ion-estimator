@@ -1,0 +1,20 @@
+# environments
+.venv*/
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+# test and coverage artefacts
+.pytest_cache/
+.hypothesis/
+.coverage
+mutants/
+# outputs of runs
+outputs/
+runs/results/
+# published circuits fetched by sims/published.py
+sims/external/
+# OS
+.DS_Store

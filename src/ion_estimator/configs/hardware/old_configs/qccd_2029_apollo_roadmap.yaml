@@ -1,0 +1,63 @@
+# Fault-tolerant-era QCCD on Quantinuum's published roadmap: Apollo (2029), 'thousands' of physical
+# qubits (5,000 used as a proxy, as in the NERSC roadmap study arXiv:2509.09882) and physical error
+# below 1e-4. Decoder on ASIC rather than FPGA.
+#
+# Only the roadmap's stated quantities change from qccd_2025_measured.yaml (machine size and two-qubit
+# error). Every operation, transport and cooling time is kept at today's measured value: roadmaps claim
+# faster operation but give no numbers, so no speed-up is assumed. Single-qubit error, T2 and A/p_th are
+# also kept at today's values.
+#
+# Zone capacity S is NOT published for any roadmap machine. It is our assumption (provenance: chosen),
+# set so that two patches of the stated distance fit; it is the parameter to vary first.
+
+name: qccd_2029_apollo_roadmap
+description: Fault-tolerant-era QCCD, Quantinuum Apollo roadmap targets (2029)
+date: 2029-01-01
+
+machine:
+  N_max: {value: 1000000, unit: ions, provenance: chosen, source: "assumption: large machine, size not limiting (2026-11-10); Apollo roadmap: thousands of physical qubits (5,000 proxy)"}
+  S:     {value: 200, unit: ions, provenance: chosen, source: "assumption: two d=7 patches (194 ions) fit; not published"}
+
+layout:
+  # v1.2 tiled chip (design decisions 27, 31, 33). Neither value is published for any machine, so both
+  # are bracketed and results are reported per (G, c), plus the v1.1 reference (G = 1, whole patch as
+  # one crystal), which is what loading the file without a variant gives.
+  G:            {value: [1, 4, 16, max], unit: "", provenance: chosen, source: "bracket: number of tiles (gate zones) on the chip; not published (decision 33)"}
+  crystal_ions: {value: [2, 4], unit: ions, provenance: chosen, source: "bracket: ions moved together through a junction; not published (decisions 31, 33)"}
+
+gates:
+  p_1q:         {value: 2.5e-5, unit: "", provenance: measured, source: "Helios: single-qubit average infidelity 2.5(1)e-5"}
+  p_2q:         {value: 1.0e-4, unit: "", provenance: chosen, source: "Quantinuum roadmap: Apollo physical error rates below 1e-4"}
+  t_1q:         {value: 5,   unit: us, provenance: measured, source: "Pino et al. Table 3: single-qubit pi/2 gate 5 us"}
+  t_2q:         {value: 70,  unit: us, provenance: measured, source: "Helios: 2Q gate ~70 us"}
+  # Re-pairing ions between the four CNOT layers: split + combine (Pino, 128 us each) + intrazone shift
+  # (Pino, 58 us) + recooling after each two-qubit gate (Helios, ~300 us).
+  t_reposition: {value: 614, unit: us, provenance: computed, source: "128+128+58 (Pino Table 2) + 300 (Helios post-2Q cooling)"}
+  t_measure:    {value: 120, unit: us, provenance: measured, source: "Pino et al. Table 3: high-fidelity measurement 120 us"}
+  t_reset:      {value: 10,  unit: us, provenance: measured, source: "Pino et al. Table 3: qubit initialization 10 us"}
+
+transport:
+  t_hop:            {value: 58,  unit: us, provenance: measured, source: "Pino et al. Table 2: intrazone shift 58 us"}
+  t_split:          {value: 128, unit: us, provenance: measured, source: "Pino et al. Table 2: split 128 us"}
+  t_merge:          {value: 128, unit: us, provenance: measured, source: "Pino et al. Table 2: combine 128 us"}
+  t_junction_in:    {value: 100, unit: us, provenance: chosen,   source: "Jones & Murali Table 1 (Gutierrez et al. 2019): junction entry 100 us"}
+  t_junction_out:   {value: 100, unit: us, provenance: chosen,   source: "Jones & Murali Table 1 (Gutierrez et al. 2019): junction exit 100 us"}
+  junctions_per_trip: {value: 1, unit: "", provenance: chosen, source: "Helios: storage ring joins the operation regions through a junction"}
+  t_cool:           {value: 2050, unit: us, provenance: computed, source: "Pino et al. Table 3: Doppler 550 + sideband 850 + axial sideband 650 us"}
+
+memory:
+  # Helios reports a linear memory error of 5(1)e-4 per depth-1 transport layer of ~55 ms, i.e.
+  # ~9e-3 per second; an idle error of t/T2 matches that at T2 = 0.055/5e-4 = 110 s. (Pino et al.
+  # measured a spin-echo T2 of 2.0 s on an earlier system without dynamical decoupling.)
+  T2: {value: 110, unit: s, provenance: computed, source: "Helios: memory error 5e-4 per ~55 ms layer"}
+
+decoder:
+  alpha_dec: {value: 5.53e-11, unit: s, provenance: chosen, source: "Khalid et al. arXiv:2511.10633, collision clustering on ASIC"}
+  beta_dec:  {value: 1.34,     unit: "", provenance: chosen, source: "Khalid et al. arXiv:2511.10633, collision clustering on ASIC"}
+  t_comm:    {value: 10, unit: us, provenance: chosen, source: "assumption: 10 us round trip between machine and decoder"}
+  t_compute: {value: 5,  unit: us, provenance: chosen, source: "assumption: classical post-processing, same order as t_comm"}
+
+code:
+  # Uniform circuit-level noise fit; an ion-specific fit is v1.5 work.
+  A:    {value: 0.03, unit: "", provenance: chosen, source: "Fowler et al. PRA 86, 032324 (2012)"}
+  p_th: {value: 0.01, unit: "", provenance: chosen, source: "Fowler et al. PRA 86, 032324 (2012)"}

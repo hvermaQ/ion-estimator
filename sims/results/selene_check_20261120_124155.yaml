@@ -1,0 +1,94 @@
+check: Stim against Selene on the interval circuit (decision 70g)
+noise: gen3
+p_sim: 0.002
+chi2: 10.142004063392598
+points:
+- d: 3
+  basis: X
+  gamma_rel: 0.0
+  f: 0.0
+  tau: 0.0
+  selene:
+  - 107
+  - 20000
+  stim:
+  - 4850
+  - 1000000
+  P_selene: 0.00535
+  P_stim: 0.00485
+  z: 0.9606589366343311
+- d: 3
+  basis: X
+  gamma_rel: 1.0
+  f: 0.0
+  tau: 0.073
+  selene:
+  - 597
+  - 20000
+  stim:
+  - 31842
+  - 1000000
+  P_selene: 0.02985
+  P_stim: 0.031842
+  z: -1.6380908937719598
+- d: 3
+  basis: X
+  gamma_rel: 0.0
+  f: 0.1
+  tau: 0.033
+  selene:
+  - 200
+  - 20000
+  stim:
+  - 11604
+  - 1000000
+  P_selene: 0.01
+  P_stim: 0.011604
+  z: -2.2538643850300013
+- d: 3
+  basis: X
+  gamma_rel: 10.0
+  f: 1.0
+  tau: 0.004
+  selene:
+  - 985
+  - 20000
+  stim:
+  - 50633
+  - 1000000
+  P_selene: 0.04925
+  P_stim: 0.050633
+  z: -0.8947210203527323
+- d: 3
+  basis: Z
+  gamma_rel: 0.0
+  f: 0.0
+  tau: 0.0
+  selene:
+  - 96
+  - 20000
+  stim:
+  - 4837
+  - 1000000
+  P_selene: 0.0048
+  P_stim: 0.004837
+  z: -0.07495630594594152
+- d: 5
+  basis: X
+  gamma_rel: 1.0
+  f: 0.0
+  tau: 0.1
+  selene:
+  - 656
+  - 20000
+  stim:
+  - 31775
+  - 1000000
+  P_selene: 0.0328
+  P_stim: 0.031775
+  z: 0.8060693992639928
+versions:
+  guppylang: 1.1.1
+  selene-sim: 0.3.2
+  stim: 1.16.0
+date: '2026-11-20'

@@ -1,0 +1,82 @@
+experiment: erasure-only patterns (run plan stage 3.1, decision 72.2)
+noise: gen3
+p_sim: 0.002
+decoder: heralded
+rounds: d
+provenance:
+  date: '2026-11-25'
+  commit: 5a020d5
+distances:
+  3:
+    d: 3
+    x: 1.0
+    by_size:
+      1:
+        patterns: 1136
+        wrong: 0
+        mode: all
+      2:
+        patterns: 320584
+        wrong: 0
+        mode: all
+    heralds:
+      Z: 171
+      X: 171
+    passed: true
+  5:
+    d: 5
+    x: 1.0
+    by_size:
+      1:
+        patterns: 6528
+        wrong: 0
+        mode: all
+      2:
+        patterns: 10641512
+        wrong: 0
+        mode: all
+      3:
+        patterns: 400000
+        wrong: 0
+        mode: sampled
+      4:
+        patterns: 400000
+        wrong: 0
+        mode: sampled
+    heralds:
+      Z: 925
+      X: 925
+    passed: true
+  7:
+    d: 7
+    x: 1.0
+    by_size:
+      1:
+        patterns: 19440
+        wrong: 0
+        mode: all
+      2:
+        patterns: 94441640
+        wrong: 0
+        mode: all
+      3:
+        patterns: 400000
+        wrong: 0
+        mode: sampled
+      4:
+        patterns: 400000
+        wrong: 0
+        mode: sampled
+      5:
+        patterns: 400000
+        wrong: 0
+        mode: sampled
+      6:
+        patterns: 400000
+        wrong: 0
+        mode: sampled
+    heralds:
+      Z: 2695
+      X: 2695
+    passed: true
+passed: true

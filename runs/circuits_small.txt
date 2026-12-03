@@ -1,0 +1,9 @@
+# The eight smallest circuits of runs/circuits.txt: a slice that finishes in minutes.
+builtin:toffoli
+builtin:ccz
+builtin:ghz n=8
+builtin:bernstein_vazirani n=8
+builtin:t_ladder n_t=20
+builtin:parallel_t n=6 layers=4
+circuits/bell_t.qasm
+circuits/bell_t.ll

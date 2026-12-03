@@ -1,0 +1,16 @@
+{
+ "case": "qft_n=4__gen0__roadmap",
+ "error_values": "assumed",
+ "frontier": [],
+ "points": {
+  "accepted": 0,
+  "designs_pruned": 0,
+  "frontier": 0,
+  "rejected": {
+   "zone too small for two patches (not scheduled)": 16800
+  },
+  "scheduled": 0,
+  "skipped": 0
+ },
+ "round_interval": "every_sweep"
+}

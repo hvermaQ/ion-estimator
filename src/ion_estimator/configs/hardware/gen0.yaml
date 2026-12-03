@@ -1,0 +1,51 @@
+# Hardware generation 0 of the rule-based roadmap (design decisions 52-56, 59).
+#
+# Generation 0 is today's measured machine. Each generation: zone capacity x 2, gate errors (p_1q, p_2q)
+# x 1/2, every operation, transport, cooling and readout time x 1/sqrt(2), T2 x 2^(1/3) (doubled every
+# three generations; decision 67); crystal size x 2 every two generations. Held: A, p_th, the decoder,
+# N_max. No vendor projection is used.
+# Written by scripts/make_generations.py; an ordinary file from then on (decision 54): a value edited
+# by hand should say so in its source. The chip (tiles, placement, factories) is not set here: the
+# solver chooses it per circuit (decision 55). Coolant ions are not modelled (decision 62b).
+
+name: gen0
+description: Hardware generation 0 (today's measured machine)
+generation: 0
+
+machine:
+  N_max:             {value: 1000000, unit: "ions", provenance: chosen, source: "assumption: large machine, size not limiting (2026-11-10); Helios has 98 qubits"}
+  S:                 {value: 16, unit: "ions", provenance: measured, source: "Helios: logic region processes batches of up to 16 qubits"}
+
+layout:
+  crystal_ions:      {value: 2, unit: "ions", provenance: chosen, source: "junction transport is shown for two-ion crystals (Burton et al. 2023), decision 56"}
+
+gates:
+  p_1q:              {value: 2.5e-05, unit: "", provenance: measured, source: "Helios: single-qubit average infidelity 2.5(1)e-5"}
+  p_2q:              {value: 0.00079, unit: "", provenance: measured, source: "Helios: two-qubit average infidelity 7.9(2)e-4"}
+  t_1q:              {value: 5, unit: "us", provenance: measured, source: "Pino et al. Table 3: single-qubit pi/2 gate 5 us"}
+  t_2q:              {value: 70, unit: "us", provenance: measured, source: "Helios: 2Q gate ~70 us"}
+  t_reposition:      {value: 614, unit: "us", provenance: computed, source: "128+128+58 (Pino Table 2) + 300 (Helios post-2Q cooling)"}
+  t_measure:         {value: 120, unit: "us", provenance: measured, source: "Pino et al. Table 3: high-fidelity measurement 120 us"}
+  t_reset:           {value: 10, unit: "us", provenance: measured, source: "Pino et al. Table 3: qubit initialization 10 us"}
+
+transport:
+  t_hop:             {value: 58, unit: "us", provenance: measured, source: "Pino et al. Table 2: intrazone shift 58 us"}
+  t_split:           {value: 128, unit: "us", provenance: measured, source: "Pino et al. Table 2: split 128 us"}
+  t_merge:           {value: 128, unit: "us", provenance: measured, source: "Pino et al. Table 2: combine 128 us"}
+  t_junction_in:     {value: 100, unit: "us", provenance: chosen, source: "Jones & Murali Table 1 (Gutierrez et al. 2019): junction entry 100 us"}
+  t_junction_out:    {value: 100, unit: "us", provenance: chosen, source: "Jones & Murali Table 1 (Gutierrez et al. 2019): junction exit 100 us"}
+  junctions_per_trip: {value: 1, unit: "", provenance: chosen, source: "Helios: storage ring joins the operation regions through a junction"}
+  t_cool:            {value: 2050, unit: "us", provenance: computed, source: "Pino et al. Table 3: Doppler 550 + sideband 850 + axial sideband 650 us"}
+
+memory:
+  T2:                {value: 110, unit: "s", provenance: computed, source: "Helios: memory error 5e-4 per ~55 ms layer"}
+
+decoder:
+  alpha_dec:         {value: 2.85e-10, unit: "s", provenance: chosen, source: "Khalid et al. arXiv:2511.10633, collision clustering on FPGA"}
+  beta_dec:          {value: 1.2, unit: "", provenance: chosen, source: "Khalid et al. arXiv:2511.10633, collision clustering on FPGA"}
+  t_comm:            {value: 10, unit: "us", provenance: chosen, source: "assumption: 10 us round trip between machine and decoder"}
+  t_compute:         {value: 5, unit: "us", provenance: chosen, source: "assumption: classical post-processing, same order as t_comm"}
+
+code:
+  A:                 {value: 0.03, unit: "", provenance: chosen, source: "Fowler et al. PRA 86, 032324 (2012)"}
+  p_th:              {value: 0.01, unit: "", provenance: chosen, source: "Fowler et al. PRA 86, 032324 (2012)"}

@@ -1,0 +1,668 @@
+experiment: injection (docs/simulation_plan.md, experiment 6)
+noise: gen3
+stand_in: 'corner: |0> and |+> injected in place of the T state, c_inj their mean;
+  li, hook: a Y eigenstate'
+d_means: 'corner: the patch distance; li, hook: the size of the post-selected region
+  of a d = 15 patch'
+provenance:
+  date: '2026-11-15'
+  commit: '5380698'
+  p_sampled:
+  - 0.0005
+  - 0.001
+  - 0.002
+  distances:
+  - 3
+  - 5
+  - 7
+decoders:
+  pymatching:
+    points:
+    - protocol: corner
+      p: 0.0005
+      d: 3
+      checked_rounds: 1
+      c_inj: 6.832357672263757
+      c_inj_err: 0.06889548283500257
+      c_inj_Z_state: 5.837548206426434
+      c_inj_X_state: 7.827167138101078
+      discard: 0.009339215038595382
+    - protocol: corner
+      p: 0.0005
+      d: 3
+      checked_rounds: 2
+      c_inj: 2.353745721576975
+      c_inj_err: 0.025069626226895333
+      c_inj_Z_state: 1.6987736834451945
+      c_inj_X_state: 3.008717759708756
+      discard: 0.03862049541360555
+    - protocol: corner
+      p: 0.0005
+      d: 3
+      checked_rounds: 3
+      c_inj: 2.327953832212029
+      c_inj_err: 0.02493436269167627
+      c_inj_Z_state: 1.671897270210687
+      c_inj_X_state: 2.984010394213371
+      discard: 0.057699491998328044
+    - protocol: corner
+      p: 0.0005
+      d: 5
+      checked_rounds: 1
+      c_inj: 6.821192497301486
+      c_inj_err: 0.06870544157122968
+      c_inj_Z_state: 5.894068173504497
+      c_inj_X_state: 7.748316821098476
+      discard: 0.03634636455740938
+    - protocol: corner
+      p: 0.0005
+      d: 5
+      checked_rounds: 2
+      c_inj: 2.2516313412555276
+      c_inj_err: 0.024692364267696658
+      c_inj_Z_state: 1.5598860450701983
+      c_inj_X_state: 2.943376637440857
+      discard: 0.1207280575224688
+    - protocol: corner
+      p: 0.0005
+      d: 5
+      checked_rounds: 3
+      c_inj: 2.206695895804485
+      c_inj_err: 0.024329721870342116
+      c_inj_Z_state: 1.5818372880073748
+      c_inj_X_state: 2.8315545036015957
+      discard: 0.17505842568465182
+    - protocol: corner
+      p: 0.0005
+      d: 7
+      checked_rounds: 1
+      c_inj: 6.78873081601548
+      c_inj_err: 0.06857853128363883
+      c_inj_Z_state: 5.733106194872876
+      c_inj_X_state: 7.844355437158085
+      discard: 0.07812785279385265
+    - protocol: corner
+      p: 0.0005
+      d: 7
+      checked_rounds: 2
+      c_inj: 2.230644399785508
+      c_inj_err: 0.02495756125874924
+      c_inj_Z_state: 1.5655532335097322
+      c_inj_X_state: 2.8957355660612842
+      discard: 0.23397449347759622
+    - protocol: corner
+      p: 0.0005
+      d: 7
+      checked_rounds: 3
+      c_inj: 2.2003248824682315
+      c_inj_err: 0.02558031670667231
+      c_inj_Z_state: 1.569453374577893
+      c_inj_X_state: 2.8311963903585706
+      discard: 0.3283139
+    - protocol: corner
+      p: 0.001
+      d: 3
+      checked_rounds: 1
+      c_inj: 6.978726561424591
+      c_inj_err: 0.07024077155980103
+      c_inj_Z_state: 5.95449877613869
+      c_inj_X_state: 8.002954346710492
+      discard: 0.018510409510839362
+    - protocol: corner
+      p: 0.001
+      d: 3
+      checked_rounds: 2
+      c_inj: 2.5192542666417808
+      c_inj_err: 0.02601337005878049
+      c_inj_Z_state: 1.8559519983492752
+      c_inj_X_state: 3.1825565349342866
+      discard: 0.07563931705054944
+    - protocol: corner
+      p: 0.001
+      d: 3
+      checked_rounds: 3
+      c_inj: 2.484621381956223
+      c_inj_err: 0.025652086958849366
+      c_inj_Z_state: 1.8320882508960783
+      c_inj_X_state: 3.137154513016368
+      discard: 0.11216231256928093
+    - protocol: corner
+      p: 0.001
+      d: 5
+      checked_rounds: 1
+      c_inj: 7.016627079878615
+      c_inj_err: 0.07074131031923003
+      c_inj_Z_state: 5.925176730861016
+      c_inj_X_state: 8.108077428896216
+      discard: 0.07081848858995184
+    - protocol: corner
+      p: 0.001
+      d: 5
+      checked_rounds: 2
+      c_inj: 2.260389927010734
+      c_inj_err: 0.023477580619888385
+      c_inj_Z_state: 1.6137895916541165
+      c_inj_X_state: 2.9069902623673514
+      discard: 0.2268950984289421
+    - protocol: corner
+      p: 0.001
+      d: 5
+      checked_rounds: 3
+      c_inj: 2.1923260560359186
+      c_inj_err: 0.022741319796229145
+      c_inj_Z_state: 1.575486662223471
+      c_inj_X_state: 2.809165449848366
+      discard: 0.319698451098245
+    - protocol: corner
+      p: 0.001
+      d: 7
+      checked_rounds: 1
+      c_inj: 6.8897659459121945
+      c_inj_err: 0.06931136382306292
+      c_inj_Z_state: 5.915238144724349
+      c_inj_X_state: 7.864293747100041
+      discard: 0.15009991871214354
+    - protocol: corner
+      p: 0.001
+      d: 7
+      checked_rounds: 2
+      c_inj: 2.254907536267721
+      c_inj_err: 0.02345998145785976
+      c_inj_Z_state: 1.6383340865512095
+      c_inj_X_state: 2.871480985984233
+      discard: 0.41317887880318654
+    - protocol: corner
+      p: 0.001
+      d: 7
+      checked_rounds: 3
+      c_inj: 2.2357549689481857
+      c_inj_err: 0.024333843657513034
+      c_inj_Z_state: 1.578880300360221
+      c_inj_X_state: 2.8926296375361504
+      discard: 0.5497016890767966
+    - protocol: corner
+      p: 0.002
+      d: 3
+      checked_rounds: 1
+      c_inj: 7.288737206062843
+      c_inj_err: 0.0728600222403963
+      c_inj_Z_state: 6.343894696402936
+      c_inj_X_state: 8.23357971572275
+      discard: 0.037033315807873245
+    - protocol: corner
+      p: 0.002
+      d: 3
+      checked_rounds: 2
+      c_inj: 2.777285778212537
+      c_inj_err: 0.028346268397074523
+      c_inj_Z_state: 2.1673882624655167
+      c_inj_X_state: 3.387183293959557
+      discard: 0.14535219412580588
+    - protocol: corner
+      p: 0.002
+      d: 3
+      checked_rounds: 3
+      c_inj: 2.794799353034271
+      c_inj_err: 0.02848914584421049
+      c_inj_Z_state: 2.196604201878512
+      c_inj_X_state: 3.3929945041900296
+      discard: 0.21176120015231384
+    - protocol: corner
+      p: 0.002
+      d: 5
+      checked_rounds: 1
+      c_inj: 7.195819489240912
+      c_inj_err: 0.07211255405604639
+      c_inj_Z_state: 6.130945521504282
+      c_inj_X_state: 8.260693456977544
+      discard: 0.13634410481621476
+    - protocol: corner
+      p: 0.002
+      d: 5
+      checked_rounds: 2
+      c_inj: 2.3486695519154277
+      c_inj_err: 0.02432826125957164
+      c_inj_Z_state: 1.6884296996201877
+      c_inj_X_state: 3.008909404210668
+      discard: 0.40191343006704866
+    - protocol: corner
+      p: 0.002
+      d: 5
+      checked_rounds: 3
+      c_inj: 2.3284919940609115
+      c_inj_err: 0.024151179077728735
+      c_inj_Z_state: 1.6633986427997793
+      c_inj_X_state: 2.993585345322044
+      discard: 0.5369126453346157
+    - protocol: corner
+      p: 0.002
+      d: 7
+      checked_rounds: 1
+      c_inj: 7.312677763756038
+      c_inj_err: 0.07322161694625774
+      c_inj_Z_state: 6.291079340014986
+      c_inj_X_state: 8.334276187497089
+      discard: 0.2765796960899504
+    - protocol: corner
+      p: 0.002
+      d: 7
+      checked_rounds: 2
+      c_inj: 2.3001520856777407
+      c_inj_err: 0.02391745699669499
+      c_inj_Z_state: 1.620081363654328
+      c_inj_X_state: 2.980222807701153
+      discard: 0.6552144288298759
+    - protocol: corner
+      p: 0.002
+      d: 7
+      checked_rounds: 3
+      c_inj: 2.22046001806855
+      c_inj_err: 0.024488695367435417
+      c_inj_Z_state: 1.5844137718188618
+      c_inj_X_state: 2.856506264318238
+      discard: 0.796696516857131
+    - protocol: hook
+      p: 0.0005
+      d: 3
+      checked_rounds: 1
+      c_inj: 0.48146546680551433
+      c_inj_err: 0.014208293442124886
+      discard: 0.0462452
+    - protocol: hook
+      p: 0.0005
+      d: 3
+      checked_rounds: 2
+      c_inj: 0.6426961415530963
+      c_inj_err: 0.016358856339369097
+      discard: 0.0396706
+    - protocol: hook
+      p: 0.0005
+      d: 3
+      checked_rounds: 3
+      c_inj: 0.6671462976569515
+      c_inj_err: 0.016839809020373745
+      discard: 0.0592768
+    - protocol: hook
+      p: 0.0005
+      d: 5
+      checked_rounds: 1
+      c_inj: 0.24830945715821112
+      c_inj_err: 0.01069478150563267
+      discard: 0.1317286
+    - protocol: hook
+      p: 0.0005
+      d: 5
+      checked_rounds: 2
+      c_inj: 0.24187441762027853
+      c_inj_err: 0.010485951816179149
+      discard: 0.1202046
+    - protocol: hook
+      p: 0.0005
+      d: 5
+      checked_rounds: 3
+      c_inj: 0.23014479214866382
+      c_inj_err: 0.010570292176747766
+      discard: 0.1761708
+    - protocol: hook
+      p: 0.0005
+      d: 7
+      checked_rounds: 1
+      c_inj: 0.24365061881418057
+      c_inj_err: 0.011371944207611794
+      discard: 0.246462
+    - protocol: hook
+      p: 0.0005
+      d: 7
+      checked_rounds: 2
+      c_inj: 0.24725070232212654
+      c_inj_err: 0.011343939000406058
+      discard: 0.2315492
+    - protocol: hook
+      p: 0.0005
+      d: 7
+      checked_rounds: 3
+      c_inj: 0.22405885597097483
+      c_inj_err: 0.011554305957516425
+      discard: 0.3287478
+    - protocol: hook
+      p: 0.001
+      d: 3
+      checked_rounds: 1
+      c_inj: 0.7572696790099793
+      c_inj_err: 0.012897081778267028
+      discard: 0.0901524
+    - protocol: hook
+      p: 0.001
+      d: 3
+      checked_rounds: 2
+      c_inj: 1.136515516164433
+      c_inj_err: 0.016063620502900496
+      discard: 0.07770397258737564
+    - protocol: hook
+      p: 0.001
+      d: 3
+      checked_rounds: 3
+      c_inj: 1.1287549069421365
+      c_inj_err: 0.01596357429585419
+      discard: 0.1151312
+    - protocol: hook
+      p: 0.001
+      d: 5
+      checked_rounds: 1
+      c_inj: 0.2785434114279657
+      c_inj_err: 0.008590749171230214
+      discard: 0.24536
+    - protocol: hook
+      p: 0.001
+      d: 5
+      checked_rounds: 2
+      c_inj: 0.3190785734216591
+      c_inj_err: 0.009078097959515564
+      discard: 0.225896
+    - protocol: hook
+      p: 0.001
+      d: 5
+      checked_rounds: 3
+      c_inj: 0.2769240105784972
+      c_inj_err: 0.009031014597983906
+      discard: 0.3211134
+    - protocol: hook
+      p: 0.001
+      d: 7
+      checked_rounds: 1
+      c_inj: 0.25160251447682164
+      c_inj_err: 0.009408216754662559
+      discard: 0.4316432
+    - protocol: hook
+      p: 0.001
+      d: 7
+      checked_rounds: 2
+      c_inj: 0.2691125784234674
+      c_inj_err: 0.009543155228105529
+      discard: 0.4091692
+    - protocol: hook
+      p: 0.001
+      d: 7
+      checked_rounds: 3
+      c_inj: 0.2193430365246117
+      c_inj_err: 0.009867627394745903
+      discard: 0.549564
+    - protocol: hook
+      p: 0.002
+      d: 3
+      checked_rounds: 1
+      c_inj: 1.503717791868616
+      c_inj_err: 0.021233779140282294
+      discard: 0.17217777693683878
+    - protocol: hook
+      p: 0.002
+      d: 3
+      checked_rounds: 2
+      c_inj: 2.2256031607125846
+      c_inj_err: 0.03140465324352945
+      discard: 0.14915668655493183
+    - protocol: hook
+      p: 0.002
+      d: 3
+      checked_rounds: 3
+      c_inj: 2.1785628716429617
+      c_inj_err: 0.03073926404841576
+      discard: 0.21686566135627522
+    - protocol: hook
+      p: 0.002
+      d: 5
+      checked_rounds: 1
+      c_inj: 0.4752980225705985
+      c_inj_err: 0.009130937331552881
+      discard: 0.4304626
+    - protocol: hook
+      p: 0.002
+      d: 5
+      checked_rounds: 2
+      c_inj: 0.5876471661662018
+      c_inj_err: 0.009894753115510206
+      discard: 0.4004906
+    - protocol: hook
+      p: 0.002
+      d: 5
+      checked_rounds: 3
+      c_inj: 0.5172449689522894
+      c_inj_err: 0.010585888871457212
+      discard: 0.5389032
+    - protocol: hook
+      p: 0.002
+      d: 7
+      checked_rounds: 1
+      c_inj: 0.35057563653900853
+      c_inj_err: 0.010406936329275284
+      discard: 0.676532
+    - protocol: hook
+      p: 0.002
+      d: 7
+      checked_rounds: 2
+      c_inj: 0.36063441867393087
+      c_inj_err: 0.01016009175385419
+      discard: 0.650893
+    - protocol: hook
+      p: 0.002
+      d: 7
+      checked_rounds: 3
+      c_inj: 0.27962633636237205
+      c_inj_err: 0.011739918150202821
+      discard: 0.7972294
+    - protocol: li
+      p: 0.0005
+      d: 3
+      checked_rounds: 1
+      c_inj: 2.5095053789993047
+      c_inj_err: 0.035467492990196095
+      discard: 0.06819787316581773
+    - protocol: li
+      p: 0.0005
+      d: 3
+      checked_rounds: 2
+      c_inj: 2.839817166189484
+      c_inj_err: 0.04012453274739097
+      discard: 0.06345015519384276
+    - protocol: li
+      p: 0.0005
+      d: 3
+      checked_rounds: 3
+      c_inj: 2.7403596886512935
+      c_inj_err: 0.038727978930110665
+      discard: 0.09397727963969198
+    - protocol: li
+      p: 0.0005
+      d: 5
+      checked_rounds: 1
+      c_inj: 2.3963035721139194
+      c_inj_err: 0.03488082230205276
+      discard: 0.2131214
+    - protocol: li
+      p: 0.0005
+      d: 5
+      checked_rounds: 2
+      c_inj: 2.4270623489375063
+      c_inj_err: 0.03492316602167328
+      discard: 0.2049648
+    - protocol: li
+      p: 0.0005
+      d: 5
+      checked_rounds: 3
+      c_inj: 2.3093404098161927
+      c_inj_err: 0.03608463668730661
+      discard: 0.2913994
+    - protocol: li
+      p: 0.0005
+      d: 7
+      checked_rounds: 1
+      c_inj: 2.451503762769356
+      c_inj_err: 0.04032684162768175
+      discard: 0.3977574
+    - protocol: li
+      p: 0.0005
+      d: 7
+      checked_rounds: 2
+      c_inj: 2.425647149717531
+      c_inj_err: 0.039794094555609866
+      discard: 0.3880396
+    - protocol: li
+      p: 0.0005
+      d: 7
+      checked_rounds: 3
+      c_inj: 2.3697019547530846
+      c_inj_err: 0.044503038359901104
+      discard: 0.5219652
+    - protocol: li
+      p: 0.001
+      d: 3
+      checked_rounds: 1
+      c_inj: 2.9163174376535075
+      c_inj_err: 0.04118277403821639
+      discard: 0.13170325315452422
+    - protocol: li
+      p: 0.001
+      d: 3
+      checked_rounds: 2
+      c_inj: 3.1331860907083056
+      c_inj_err: 0.04423162708187735
+      discard: 0.12229334591238536
+    - protocol: li
+      p: 0.001
+      d: 3
+      checked_rounds: 3
+      c_inj: 3.1951188807881974
+      c_inj_err: 0.045113559783605164
+      discard: 0.17849949052791386
+    - protocol: li
+      p: 0.001
+      d: 5
+      checked_rounds: 1
+      c_inj: 2.510227923675014
+      c_inj_err: 0.03545539922093882
+      discard: 0.3811638531645491
+    - protocol: li
+      p: 0.001
+      d: 5
+      checked_rounds: 2
+      c_inj: 2.5034265055850287
+      c_inj_err: 0.0353559185789596
+      discard: 0.3674860027058955
+    - protocol: li
+      p: 0.001
+      d: 5
+      checked_rounds: 3
+      c_inj: 2.442411434508998
+      c_inj_err: 0.03449180873468743
+      discard: 0.49840912024386225
+    - protocol: li
+      p: 0.001
+      d: 7
+      checked_rounds: 1
+      c_inj: 2.431185850222394
+      c_inj_err: 0.036586143628178726
+      discard: 0.6376254
+    - protocol: li
+      p: 0.001
+      d: 7
+      checked_rounds: 2
+      c_inj: 2.511574327386516
+      c_inj_err: 0.036569595267019826
+      discard: 0.6253346
+    - protocol: li
+      p: 0.001
+      d: 7
+      checked_rounds: 3
+      c_inj: 2.4316598615178453
+      c_inj_err: 0.04606295094789605
+      discard: 0.7713496
+    - protocol: li
+      p: 0.002
+      d: 3
+      checked_rounds: 1
+      c_inj: 3.575787545054637
+      c_inj_err: 0.05036797982813499
+      discard: 0.24518739623708055
+    - protocol: li
+      p: 0.002
+      d: 3
+      checked_rounds: 2
+      c_inj: 4.351713030441119
+      c_inj_err: 0.06124962027615224
+      discard: 0.22903137131325052
+    - protocol: li
+      p: 0.002
+      d: 3
+      checked_rounds: 3
+      c_inj: 4.297723623311609
+      c_inj_err: 0.0604869793865667
+      discard: 0.3248720841386651
+    - protocol: li
+      p: 0.002
+      d: 5
+      checked_rounds: 1
+      c_inj: 2.642518285814016
+      c_inj_err: 0.03228977453829433
+      discard: 0.6164563455671915
+    - protocol: li
+      p: 0.002
+      d: 5
+      checked_rounds: 2
+      c_inj: 2.7096682575413022
+      c_inj_err: 0.03595744174572709
+      discard: 0.6001750922456847
+    - protocol: li
+      p: 0.002
+      d: 5
+      checked_rounds: 3
+      c_inj: 2.56578854671069
+      c_inj_err: 0.03462486471505071
+      discard: 0.7480017507094799
+    - protocol: li
+      p: 0.002
+      d: 7
+      checked_rounds: 1
+      c_inj: 2.555368857315617
+      c_inj_err: 0.043945354875278404
+      discard: 0.8683556
+    - protocol: li
+      p: 0.002
+      d: 7
+      checked_rounds: 2
+      c_inj: 2.5356309041643708
+      c_inj_err: 0.04232403832251933
+      discard: 0.8591672
+    - protocol: li
+      p: 0.002
+      d: 7
+      checked_rounds: 3
+      c_inj: 2.351719504000977
+      c_inj_err: 0.06684307471993334
+      discard: 0.9476128
+    corner:
+      c_inj:
+        value: 2.36629784537155
+        err: 0.2733206892135145
+      checked_rounds: 2
+      discard_by_d:
+        3: 0.08653733552998695
+        5: 0.24984552867281984
+        7: 0.4341226003702196
+    li:
+      c_inj:
+        value: 2.8264139756301296
+        err: 0.9630329403617941
+      checked_rounds: 2
+      discard_by_d:
+        3: 0.13825829080649288
+        5: 0.3908752983171934
+        7: 0.6241804666666667
+    hook:
+      c_inj:
+        value: 0.6700458527841975
+        err: 0.991864371546153
+      checked_rounds: 2
+      discard_by_d:
+        3: 0.08884375304743582
+        5: 0.24886373333333334
+        7: 0.4305371333333334

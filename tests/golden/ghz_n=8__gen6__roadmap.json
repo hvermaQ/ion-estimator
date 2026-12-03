@@ -1,0 +1,34 @@
+{
+ "case": "ghz_n=8__gen6__roadmap",
+ "error_values": "assumed",
+ "frontier": [
+  {
+   "F_T": 0,
+   "F_Y": 0,
+   "P_T": 0.0,
+   "P_Y": 0.0,
+   "P_fail": 2.9262294467164115e-06,
+   "P_mem": 2.9262294467164115e-06,
+   "P_syn": 0.0,
+   "avg_qubits": 99.35513376903062,
+   "chip_places": 2384,
+   "d": 3,
+   "factory_design": "",
+   "factory_tiles": 0,
+   "n_sweeps": 10,
+   "physical_qubits": 136,
+   "placement": "distributed",
+   "runtime": 0.005480324999999999,
+   "tiles": 1
+  }
+ ],
+ "points": {
+  "accepted": 4,
+  "designs_pruned": 0,
+  "frontier": 1,
+  "rejected": {},
+  "scheduled": 4,
+  "skipped": 24
+ },
+ "round_interval": "every_sweep"
+}

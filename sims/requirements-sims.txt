@@ -1,0 +1,17 @@
+# Simulation environment for sims/ (the run queues, experiments and sims tests), pinned to the versions the
+# 2026-11 results were produced with (Python 3.13.5). The run scripts in sims/ call .venv-sims/bin/python
+# by default (override with PY=...). From the repository root:
+#     python3 -m venv .venv-sims
+#     .venv-sims/bin/pip install -r sims/requirements-sims.txt
+#     .venv-sims/bin/pip install --no-deps -e .
+# For newer, unpinned versions instead: .venv-sims/bin/pip install -e ".[sims]"
+stim==1.16.0
+sinter==1.16.0
+PyMatching==2.4.0
+ldpc==2.4.1
+numpy==2.5.4
+scipy==1.18.1
+networkx==3.7
+PyYAML==6.0.3
+matplotlib==3.11.2
+pytest==9.2.0

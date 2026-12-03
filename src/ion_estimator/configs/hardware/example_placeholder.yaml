@@ -1,0 +1,54 @@
+# ILLUSTRATIVE PLACEHOLDER: not a sourced hardware roadmap point.
+#
+# Values are chosen only so the estimator runs end to end. They sit inside the order-of-magnitude
+# ranges for trapped ions (docs/hardware.md, "Orientation ranges") and reuse a few published
+# figures; nothing here is a measurement of a specific machine. Replace with sourced
+# values (provenance: measured) before drawing any conclusion.
+
+name: example_placeholder
+description: Illustrative QCCD-like values for exercising the code; not a roadmap point.
+
+machine:
+  N_max:   {value: 10000, unit: ions, provenance: chosen, source: "placeholder"}
+  S:       {value: 200,   unit: ions, provenance: chosen, source: "placeholder; fits two d=7 patches"}
+  # t_max: {value: 86400, unit: s, provenance: chosen, source: ""}
+
+layout:
+  # v1.2 tiled chip (design decisions 27, 31, 33). Neither value is published for any machine, so both
+  # are bracketed and results are reported per (G, c), plus the v1.1 reference (G = 1, whole patch as
+  # one crystal), which is what loading the file without a variant gives.
+  G:            {value: [1, 4, 16, max], unit: "", provenance: chosen, source: "bracket: number of tiles (gate zones) on the chip; not published (decision 33)"}
+  crystal_ions: {value: [2, 4], unit: ions, provenance: chosen, source: "bracket: ions moved together through a junction; not published (decisions 31, 33)"}
+
+gates:
+  p_1q:         {value: 1.0e-4, unit: "", provenance: chosen, source: "placeholder within typical ion range 1e-5..1e-3"}
+  p_2q:         {value: 1.0e-3, unit: "", provenance: chosen, source: "placeholder within typical ion range 1e-4..1e-3; equals the p at which cultivation figures are published"}
+  t_1q:         {value: 10,  unit: us, provenance: chosen, source: "placeholder within typical ion range 1..100 us"}
+  t_2q:         {value: 50,  unit: us, provenance: chosen, source: "placeholder within typical ion range 10..200 us"}
+  t_reposition: {value: 50,  unit: us, provenance: chosen, source: "placeholder"}
+  t_measure:    {value: 100, unit: us, provenance: chosen, source: "placeholder within typical ion range 50..500 us"}
+  t_reset:      {value: 20,  unit: us, provenance: chosen, source: "placeholder"}
+
+transport:
+  # Split + merge + one junction entry/exit sum to ~360 us, close to an aggregated
+  # trap-to-trap time of 370 us (Jones & Murali); the split between primitives is a placeholder.
+  t_hop:            {value: 5,   unit: us, provenance: chosen, source: "placeholder"}
+  t_split:          {value: 80,  unit: us, provenance: chosen, source: "placeholder"}
+  t_merge:          {value: 80,  unit: us, provenance: chosen, source: "placeholder"}
+  t_junction_in:    {value: 100, unit: us, provenance: chosen, source: "placeholder"}
+  t_junction_out:   {value: 100, unit: us, provenance: chosen, source: "placeholder"}
+  junctions_per_trip: {value: 1, unit: "", provenance: chosen, source: "placeholder"}
+  t_cool:           {value: 200, unit: us, provenance: chosen, source: "placeholder"}
+
+memory:
+  T2: {value: 10, unit: s, provenance: chosen, source: "placeholder"}
+
+decoder:
+  alpha_dec: {value: 2.85e-10, unit: s, provenance: chosen, source: "Khalid et al. arXiv:2511.10633, collision clustering on FPGA"}
+  beta_dec:  {value: 1.2,      unit: "", provenance: chosen, source: "Khalid et al. arXiv:2511.10633, collision clustering on FPGA"}
+  t_comm:    {value: 10, unit: us, provenance: chosen, source: "assumption: 10 us round trip between machine and decoder"}
+  t_compute: {value: 5,  unit: us, provenance: chosen, source: "placeholder"}
+
+code:
+  A:    {value: 0.03, unit: "", provenance: chosen, source: "Fowler et al. 2012: p_L = 0.03 (100 p)^((d+1)/2)"}
+  p_th: {value: 0.01, unit: "", provenance: chosen, source: "Fowler et al. 2012"}

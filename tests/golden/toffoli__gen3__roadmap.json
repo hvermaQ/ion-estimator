@@ -1,0 +1,58 @@
+{
+ "case": "toffoli__gen3__roadmap",
+ "error_values": "assumed",
+ "frontier": [
+  {
+   "F_T": 1,
+   "F_Y": 1,
+   "P_T": 0.00015153531707329086,
+   "P_Y": 0.0009507841249780768,
+   "P_fail": 0.0023627969394295917,
+   "P_mem": 0.0012604774973782242,
+   "P_syn": 0.0,
+   "avg_qubits": 99.43104791454616,
+   "chip_places": 400,
+   "d": 3,
+   "factory_design": "cultivation variant=gsj check_distance=3",
+   "factory_tiles": 0,
+   "n_sweeps": 154,
+   "physical_qubits": 134,
+   "placement": "distributed",
+   "runtime": 0.18864282999999946,
+   "tiles": 1
+  },
+  {
+   "F_T": 1,
+   "F_Y": 1,
+   "P_T": 0.0008273655598974262,
+   "P_Y": 0.0002441141145842435,
+   "P_fail": 0.0014351316927160697,
+   "P_mem": 0.00036365201823440005,
+   "P_syn": 0.0,
+   "avg_qubits": 101.4979167370735,
+   "chip_places": 800,
+   "d": 3,
+   "factory_design": "injection",
+   "factory_tiles": 1,
+   "n_sweeps": 42,
+   "physical_qubits": 136,
+   "placement": "centralized",
+   "runtime": 0.06981677,
+   "tiles": 2
+  }
+ ],
+ "points": {
+  "accepted": 849,
+  "designs_pruned": 13,
+  "frontier": 2,
+  "rejected": {
+   "factory design pruned": 13,
+   "factory spread did not settle": 96,
+   "fewer factories than factory tiles": 98,
+   "zone too small for two patches (not scheduled)": 4000
+  },
+  "scheduled": 1043,
+  "skipped": 637
+ },
+ "round_interval": "every_sweep"
+}

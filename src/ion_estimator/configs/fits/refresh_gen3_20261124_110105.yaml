@@ -1,0 +1,50 @@
+experiment: refresh before a gate after skipped rounds (decision 71d)
+noise: gen3
+p_sim: 0.002
+decoder: ordered
+steps: 3d
+bases: Z + X, per patch
+provenance:
+  date: '2026-11-24'
+  commit: 1a6715b
+  taus:
+    3: 0.0868208947294149
+    5: 0.036353861552139106
+    7: 0.025108728762001323
+distances:
+  3:
+    tau: 0.0868208947294149
+    reference:
+      per_step: 0.002311389864172314
+      err: 5.189325560527393e-05
+    direct:
+      per_step: 0.008268658370988113
+      err: 0.00023277491510358158
+    refresh:
+      per_step: 0.006994402263827665
+      err: 0.00018302897180305725
+    direct_over_refresh: 1.1821822736376497
+  5:
+    tau: 0.036353861552139106
+    reference:
+      per_step: 0.0005760482036109293
+      err: 1.2373995569596296e-05
+    direct:
+      per_step: 0.0013086408718353815
+      err: 3.3644867952832265e-05
+    refresh:
+      per_step: 0.0012257929199013529
+      err: 2.9465297980094822e-05
+    direct_over_refresh: 1.0675872332014251
+  7:
+    tau: 0.025108728762001323
+    reference:
+      per_step: 0.00013150367344669234
+      err: 2.7954597828216996e-06
+    direct:
+      per_step: 0.00028008608918667077
+      err: 6.905043455546501e-06
+    refresh:
+      per_step: 0.00024211557377196158
+      err: 5.270155398158107e-06
+    direct_over_refresh: 1.1568280586959352

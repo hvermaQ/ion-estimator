@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ion-estimator"
+dynamic = ["version"]
+description = "Resource estimator for fault-tolerant circuits on trapped-ion (QCCD) hardware, built on an explicit schedule of surface-code patches."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Harshit Verma", email = "hvarma2@gmail.com" }]
+dependencies = ["pyyaml>=6.0"]
+keywords = ["quantum computing", "resource estimation", "trapped ions", "QCCD", "surface code", "fault tolerance"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Intended Audience :: Science/Research",
+]
+
+[project.urls]
+Homepage = "https://github.com/hvermaQ/ion-estimator"
+Source = "https://github.com/hvermaQ/ion-estimator"
+Issues = "https://github.com/hvermaQ/ion-estimator/issues"
+Documentation = "https://github.com/hvermaQ/ion-estimator/blob/main/docs/README.md"
+
+[project.optional-dependencies]
+# OpenQASM files, Qiskit QuantumCircuit objects and the qk_* built-in circuits
+qiskit = ["qiskit>=2.0"]
+# chip diagrams and plots (scripts/draw_chip.py, scripts/plot_*.py)
+plots = ["matplotlib>=3.8"]
+# the Stim simulations in sims/ (unpinned; sims/requirements-sims.txt pins the versions the stored data used)
+sims = ["stim>=1.16", "sinter>=1.16", "PyMatching>=2.4", "ldpc>=2.4", "numpy>=2.0", "scipy>=1.13",
+        "networkx>=3.0", "matplotlib>=3.8", "pytest>=8.0"]
+# the estimator's tests
+test = ["pytest>=8.0", "hypothesis>=6.100", "qiskit>=2.0"]
+# everything for development: tests, coverage, mutation testing, plots
+dev = ["ion-estimator[test,plots]", "pytest-cov>=5.0", "mutmut>=3.0"]
+
+# the same tools as scripts/run_estimate.py, show_lowering.py and list_circuits.py
+[project.scripts]
+ion-estimate = "ion_estimator.cli:estimate_main"
+ion-lowering = "ion_estimator.cli:lowering_main"
+ion-circuits = "ion_estimator.cli:circuits_main"
+
+[tool.setuptools.dynamic]
+version = { attr = "ion_estimator.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# the hardware, model and fit files ship with the package (configs/ at the repository root links here)
+[tool.setuptools.package-data]
+ion_estimator = ["configs/**/*"]

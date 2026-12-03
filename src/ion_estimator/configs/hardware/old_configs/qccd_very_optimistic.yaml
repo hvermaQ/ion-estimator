@@ -1,0 +1,60 @@
+# A very optimistic QCCD machine: an upper bound, not a roadmap point.
+#
+# Rule: every parameter takes the best value demonstrated anywhere, each in its own experiment
+# (provenance: measured, with the experiment named), or, where no demonstration exists, a value
+# 5-10x better than today's measured one (provenance: chosen). These records were set on different
+# ions, traps and groups and have never been shown together, and speed was usually traded for
+# fidelity (the 1.6 us gate below had 99.8% fidelity, not 1e-5). Read results on this file as
+# "what the architecture could do if every part worked at its best".
+#
+# Two-qubit error is set 10x below the best demonstrated (1e-4), to give a point clearly below
+# today's roadmaps. Cultivation figures are published at p = 1e-3 and are used unscaled (the code
+# warns), so factory output error on this machine is pessimistic.
+
+name: qccd_very_optimistic
+description: Very optimistic QCCD (best demonstrated value per parameter, or 5-10x beyond); an upper bound
+date: 2035-01-01
+
+machine:
+  N_max: {value: 1000000, unit: ions, provenance: chosen, source: "assumption: large machine, size not limiting"}
+  S:     {value: 1000, unit: ions, provenance: chosen, source: "assumption: two d=15 patches (898 ions) fit; 5x the Apollo assumption"}
+
+layout:
+  # v1.2 tiled chip (design decisions 27, 31, 33). Neither value is published for any machine, so both
+  # are bracketed and results are reported per (G, c), plus the v1.1 reference (G = 1, whole patch as
+  # one crystal), which is what loading the file without a variant gives.
+  G:            {value: [1, 4, 16, max], unit: "", provenance: chosen, source: "bracket: number of tiles (gate zones) on the chip; not published (decision 33)"}
+  crystal_ions: {value: [2, 4], unit: ions, provenance: chosen, source: "bracket: ions moved together through a junction; not published (decisions 31, 33)"}
+
+gates:
+  p_1q:         {value: 1.5e-7, unit: "", provenance: measured, source: "Smith et al., PRL 134, 230601 (2025), arXiv:2412.04421: Clifford error 1.5(4)e-7 (43Ca+, microwave)"}
+  p_2q:         {value: 1.0e-5, unit: "", provenance: chosen,   source: "assumption: 10x below the best demonstrated >99.99% (IonQ / Oxford Ionics, Oct 2025)"}
+  t_1q:         {value: 1,   unit: us, provenance: chosen,   source: "assumption: 5x faster than measured 5 us"}
+  t_2q:         {value: 1.6, unit: us, provenance: measured, source: "Schaefer et al., Nature 555, 75 (2018): 1.6 us gate (at 99.8% fidelity)"}
+  # Re-pairing ions between CNOT layers: split + merge + one transport hop, with no re-cooling
+  # (assumes diabatic transport leaves the ions cold enough for the next gate).
+  t_reposition: {value: 118, unit: us, provenance: computed, source: "55 + 55 + 8 (Bowler et al. 2012 separation and transport), no re-cooling"}
+  t_measure:    {value: 11,  unit: us, provenance: measured, source: "Crain et al., Commun. Phys. 2, 97 (2019): 11 us detection at 99.931% (SNSPD)"}
+  t_reset:      {value: 2,   unit: us, provenance: chosen,   source: "assumption: 5x faster than measured 10 us"}
+
+transport:
+  t_hop:            {value: 8,  unit: us, provenance: measured, source: "Bowler et al., PRL 109, 080502 (2012): 370 um transport in 8 us"}
+  t_split:          {value: 55, unit: us, provenance: measured, source: "Bowler et al., PRL 109, 080502 (2012): two-ion separation in 55 us"}
+  t_merge:          {value: 55, unit: us, provenance: chosen,   source: "assumption: same as separation"}
+  t_junction_in:    {value: 20, unit: us, provenance: chosen,   source: "assumption: 5x faster than the 100 us used in the other files"}
+  t_junction_out:   {value: 20, unit: us, provenance: chosen,   source: "assumption: 5x faster than the 100 us used in the other files"}
+  junctions_per_trip: {value: 1, unit: "", provenance: chosen, source: "same layout as the other files"}
+  t_cool:           {value: 200, unit: us, provenance: chosen,  source: "assumption: 10x faster than measured 2,050 us"}
+
+memory:
+  T2: {value: 3600, unit: s, provenance: measured, source: "Wang et al., Nat. Commun. 12, 233 (2021): estimated coherence time exceeding one hour (171Yb+, fit gives ~5,500 s)"}
+
+decoder:
+  alpha_dec: {value: 5.53e-11, unit: s, provenance: chosen, source: "Khalid et al. arXiv:2511.10633, collision clustering on ASIC"}
+  beta_dec:  {value: 1.34,     unit: "", provenance: chosen, source: "Khalid et al. arXiv:2511.10633, collision clustering on ASIC"}
+  t_comm:    {value: 1, unit: us, provenance: chosen, source: "assumption: 5-10x below a 5-10 us round trip"}
+  t_compute: {value: 1, unit: us, provenance: chosen, source: "assumption: same as t_comm"}
+
+code:
+  A:    {value: 0.03, unit: "", provenance: chosen, source: "Fowler et al. PRA 86, 032324 (2012)"}
+  p_th: {value: 0.01, unit: "", provenance: chosen, source: "Fowler et al. PRA 86, 032324 (2012)"}

@@ -1,0 +1,44 @@
+experiment: decode time (docs/simulation_plan.md, experiment 10)
+noise: gen0
+scale: 1.0
+formula: t_decode = alpha * N^beta seconds per round; N = d^2 per patch decoded together
+provenance:
+  date: '2026-11-15'
+  commit: '5380698'
+  machine: arm
+  note: one core, software decoders; alpha is not a real decoder's speed
+decoders:
+  pymatching:
+    memory:
+    - d: 3
+      N: 9
+      seconds_per_round: 9.689349988346091e-09
+    - d: 5
+      N: 25
+      seconds_per_round: 3.332749999875281e-08
+    - d: 7
+      N: 49
+      seconds_per_round: 7.628501905509481e-08
+    - d: 9
+      N: 81
+      seconds_per_round: 1.252200629635438e-07
+    memory_fit:
+      alpha: 7.443239385942453e-10
+      beta: 1.1766632644841004
+  ordered:
+    joint:
+    - d: 3
+      N: 18
+      seconds_per_round: 1.0634395499437232e-07
+    - d: 5
+      N: 50
+      seconds_per_round: 3.8247500000352375e-07
+    - d: 7
+      N: 98
+      seconds_per_round: 8.203189409042269e-07
+    - d: 9
+      N: 162
+      seconds_per_round: 1.532252901785926e-06
+    joint_fit:
+      alpha: 3.274733514133727e-09
+      beta: 1.208657584577372

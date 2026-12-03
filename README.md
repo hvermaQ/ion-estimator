@@ -1,5 +1,7 @@
 # ion-estimator
 
+[![PyPI](https://img.shields.io/pypi/v/ion-estimator)](https://pypi.org/project/ion-estimator/)
+
 A resource estimator for fault-tolerant quantum circuits on trapped-ion (QCCD) hardware.
 
 Give it a logical circuit and a hardware description, and it tells you how many physical qubits

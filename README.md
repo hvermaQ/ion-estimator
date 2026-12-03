@@ -2,15 +2,22 @@
 
 A resource estimator for fault-tolerant quantum circuits on trapped-ion (QCCD) hardware.
 
-Give it a logical circuit and a hardware description. It compiles the circuit to surface-code
-operations, **schedules** them on a model of the chip (patches of ions carried into gate zones, gated,
-checked and carried back) and reports the trade-off between physical qubits and runtime as a Pareto
-frontier. Each frontier point says what limits it (transport, factories, decoder, idling) and where
-its error budget goes.
+Give it a logical circuit and a hardware description, and it tells you how many physical qubits
+(ions) and how much time the circuit needs, and what limits it.
 
-Runtime, error and bottlenecks come out of the schedule itself rather than from closed-form timings,
-so effects such as zone congestion, ions waiting on the shelf and decoder reaction time show up
-directly.
+How it works, in brief:
+- Each logical qubit is a **patch**: a block of ions encoding one qubit in the surface code.
+- Patches wait in storage (the **shelf**) and are carried into a **gate zone**, where they are gated,
+  checked and carried back. The estimator **schedules** every such trip on a model of the chip.
+- T gates consume magic states made by **factories** elsewhere on the chip.
+- It scans chip choices (code distance, number of factories, layout) and reports the **Pareto
+  frontier**: the points where no other choice needs both fewer qubits and less time. Each point says
+  what limits it (transport, factories, decoder, idling) and where its error budget goes.
+
+Runtime, error and bottlenecks come out of the schedule itself rather than from closed-form formulas,
+so effects such as a crowded gate zone, patches picking up errors while they wait and the decoder's
+reaction time show up directly. [docs/glossary.md](https://github.com/hvermaQ/ion-estimator/blob/main/docs/glossary.md)
+defines every term.
 
 ## Install
 
@@ -53,11 +60,23 @@ ion-lowering --circuit builtin:toffoli --ops
 ion-estimate --circuit builtin:toffoli --hardware gen3 --model roadmap
 ```
 
-`ion-estimate` prints a summary of the Pareto frontier and writes every scanned point to
-`outputs/<circuit>__<hardware>__<model>.json` in the current folder, replacing an earlier file of that
-name; `--out FILE` chooses another. `--hardware` and `--model` take the name of a shipped file (`gen3`, `roadmap`; see
-Inputs below) or a path to your own file. Add `--trace` to keep the full
-schedule of each frontier point. `--help` lists every option.
+The estimate takes a few seconds. It prints a summary of the Pareto frontier and writes every
+scanned point to `outputs/<circuit>__<hardware>__<model>.json` in the current folder, replacing an
+earlier file of that name; `--out FILE` chooses another. Add `--trace` to keep the full schedule of
+each frontier point. `--help` lists every option.
+
+`--hardware` and `--model` take the name of a shipped file (see [Inputs](#inputs)) or a path to your own
+file. **Always pass `--hardware`:** without it the estimator uses `example_placeholder`, made-up values
+for the tests, not a real machine. Without `--model` it uses `default`.
+
+Estimates that use cultivation (most models) usually print a warning like
+`UserWarning: cultivation figures are published at p = 1e-3; p_2q = ... figures used unscaled`. It is
+expected: the published cultivation figures are used as they are, so factory error is on the cautious
+side. It does not mean the run failed.
+
+If the summary says **No accepted point**, no chip choice met the error budget or fitted the
+hardware; it lists the reasons. Try a later generation (`gen4`, `gen5`, ...) or the `roadmap` model,
+which scans the most layouts.
 
 In a clone, `scripts/run_estimate.py`, `scripts/show_lowering.py` and `scripts/list_circuits.py` are the
 same tools; `run_estimate.py` writes to `outputs/` at the repository root wherever it is run from.
@@ -65,18 +84,26 @@ same tools; `run_estimate.py` writes to `outputs/` at the repository root wherev
 More examples:
 
 ```bash
-# a 4-qubit QFT with 15-to-1 distillation as the magic-state factory
-ion-estimate --circuit builtin:qft --arg n=4 --model distillation
+# a 4-qubit QFT with 15-to-1 distillation as the magic-state factory (needs generation 4 or later)
+ion-estimate --circuit builtin:qft --arg n=4 --hardware gen4 --model distillation
 
 # let the solver pick among every factory design (cultivation, 15-to-1, shrink-and-measure, hybrids)
-ion-estimate --circuit builtin:toffoli --model catalogue
+ion-estimate --circuit builtin:toffoli --hardware gen3 --model catalogue
 
-# your own circuit, with the error and decoder values fitted by the simulations in sims/
+# your own circuit (.qasm needs the qiskit extra), with the error and decoder values fitted by the
+# simulations in sims/ (about half a minute)
 ion-estimate --circuit my_circuit.qasm --hardware gen3 --model roadmap --fits
 
-# your own hardware description: copy a file from configs/hardware/, edit it, pass its path
+# your own hardware description: copy a shipped file, edit it, pass its path
+# (change its `name:` line too: the output file is named after it, not after the file)
+cp "$(python -c 'from ion_estimator.config import hardware_path; print(hardware_path("gen3"))')" my_machine.yaml
 ion-estimate --circuit builtin:toffoli --hardware my_machine.yaml
 ```
+
+To try the file formats, download the small example circuit
+[circuits/bell_t.qasm](https://github.com/hvermaQ/ion-estimator/blob/main/circuits/bell_t.qasm)
+(also as [.json](https://github.com/hvermaQ/ion-estimator/blob/main/circuits/bell_t.json) and
+[.ll](https://github.com/hvermaQ/ion-estimator/blob/main/circuits/bell_t.ll)).
 
 From Python:
 
@@ -106,28 +133,35 @@ An estimate takes three inputs: a circuit, a hardware file and a model file.
 - `builtin:<name>`: 24 built-in circuits (Toffoli, adders, QFT, QPE, Grover, Ising Trotter steps,
   Qiskit-library arithmetic, and probes that stress one resource). Arguments go with `--arg key=value`.
   `ion-circuits` lists them.
-- `.json`: a gate list in this package's format (see `circuits/bell_t.json`).
-- `.qasm`: OpenQASM 2 or 3, read through Qiskit.
+- `.json`: a gate list in this package's format (example:
+  [circuits/bell_t.json](https://github.com/hvermaQ/ion-estimator/blob/main/circuits/bell_t.json)).
+- `.qasm`: OpenQASM 2 or 3, read through Qiskit (needs the `qiskit` extra).
 - `.ll`: base-profile QIR as text.
 
-`circuits/library/` holds every built-in as JSON and OpenQASM 2.
+The built-ins whose names start with `qk_` also need the `qiskit` extra.
+[circuits/library/](https://github.com/hvermaQ/ion-estimator/tree/main/circuits/library) holds every
+built-in as JSON and OpenQASM 2.
 
-**Hardware** (`configs/hardware/`).
-- `gen0.yaml` to `gen6.yaml` are generations of a rule-based trapped-ion roadmap. Generation 0 uses
-  measured values from current machines. Each later generation doubles the gate zone, halves the gate
-  errors and multiplies every operation time by 1/√2.
-- `example_placeholder.yaml` holds illustrative values used by the tests.
+**Hardware** (`configs/hardware/`; pass the name, e.g. `--hardware gen3`).
+- `gen0` to `gen6` are generations of a rule-based trapped-ion roadmap. Generation 0 uses measured
+  values from current machines. Each later generation doubles the gate-zone capacity, halves the gate
+  errors and multiplies every operation time by 1/√2. Generations 0 and 1 are too small to run
+  this architecture (a gate zone cannot hold two patches), so every point is rejected; results start
+  at generation 2, and generation 3 is a good place to start.
+- `example_placeholder` holds illustrative values used by the tests. It is the default, so pass
+  `--hardware` for real estimates.
 - `old_configs/` holds earlier roadmap points that still load by name.
 
 Every value carries its provenance and source. The rules and sources are in
 [configs/hardware/README.md](https://github.com/hvermaQ/ion-estimator/blob/main/src/ion_estimator/configs/hardware/README.md). The files are plain YAML, so copy one and edit
-it to describe other hardware.
+it to describe other hardware (the [examples](#quick-start) show how to find a shipped file).
 
-**Model** (`configs/model/`): the modelling choices.
+**Model** (`configs/model/`; pass the name, e.g. `--model roadmap`): the modelling choices. Start with
+`roadmap`, which lets the solver choose the chip layout.
 
 | File | Use |
 |---|---|
-| `default.yaml` | One gate zone, cultivation as the magic-state factory; scans code distance and factory counts |
+| `default.yaml` | Used when `--model` is left out. One gate zone, cultivation as the magic-state factory; scans code distance and factory counts |
 | `distillation.yaml` | The same with 15-to-1 distillation |
 | `catalogue.yaml` | Every factory design; the frontier names the design at each point |
 | `roadmap.yaml` | The tiled chip: scans tile count, factory placement and number, with the factory catalogue |

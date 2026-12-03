@@ -6,7 +6,7 @@ import warnings
 from dataclasses import replace
 
 import pytest
-from hypothesis import given, settings
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
 from conftest import ROOT
@@ -26,6 +26,7 @@ floats = st.floats(min_value=-1e12, max_value=1e12, allow_nan=False, allow_infin
 @settings(max_examples=300, deadline=None)
 @given(st.lists(st.one_of(floats, st.floats(min_value=-1e-300, max_value=1e-300), st.integers(-10**6, 10**6)),
                 max_size=200))
+@example([8, 0.00042249441391907174, 0.00042249441391907174])   # leading int: the first float is added plainly
 def test_running_sum_equals_the_builtin_sum_bit_for_bit(xs):
     rs = RunningSum()
     for x in xs:

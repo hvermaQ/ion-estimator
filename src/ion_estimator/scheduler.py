@@ -249,12 +249,15 @@ class RunningSum:
 
     The total equals, bit for bit, the builtin ``sum()`` over the same values in the same order:
     ints are added exactly, floats with the compensated (Neumaier) summation CPython uses since 3.12.
+    As in ``sum()``, a leading run of ints is totalled exactly as an int and the first float is added
+    to it plainly; compensation starts after that.
     """
 
-    __slots__ = ("f", "c", "n", "peak")
+    __slots__ = ("i", "f", "c", "n", "peak")
 
     def __init__(self) -> None:
-        self.f = 0.0
+        self.i = 0          # exact total while only ints have been added
+        self.f = None       # float total, from the first float on
         self.c = 0.0
         self.n = 0
         self.peak = None
@@ -263,6 +266,12 @@ class RunningSum:
         if self.n == 0 or x > self.peak:
             self.peak = x
         self.n += 1
+        if self.f is None:
+            if isinstance(x, int):
+                self.i += x
+            else:
+                self.f = self.i + x
+            return
         if isinstance(x, int):
             self.f += x
             return
@@ -274,6 +283,8 @@ class RunningSum:
         self.f = t
 
     def total(self) -> float:
+        if self.f is None:
+            return float(self.i)
         return self.f + self.c if (self.c and math.isfinite(self.c)) else self.f
 
     def summary(self) -> dict[str, float]:

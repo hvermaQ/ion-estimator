@@ -38,7 +38,7 @@ parameter. New ideas arrive as parameters of this architecture, not as alternati
 
 ## Where to find things
 
-- Running the estimator: [../README.md](../README.md).
-- Hardware generations and the sources of each value: [../configs/hardware/README.md](../src/ion_estimator/configs/hardware/README.md).
-- The simulations and their fits: [../sims/README.md](../sims/README.md).
-- Batch runs: [../runs/README.md](../runs/README.md).
+- Running the estimator: [README.md](../README.md).
+- Hardware generations and the sources of each value: [configs/hardware/README.md](../src/ion_estimator/configs/hardware/README.md).
+- The simulations and their fits: [sims/README.md](../sims/README.md).
+- Batch runs: [runs/README.md](../runs/README.md).

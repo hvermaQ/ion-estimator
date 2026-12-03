@@ -12,7 +12,8 @@ runs/run_analyses.sh -H "gen3 gen4" -m "roadmap" -c my_circuits.txt
 runs/run_analyses.sh --help
 ```
 
-The script uses `.venv/bin/python`, the environment from the main [README](../README.md).
+Run it from a clone. It always uses `.venv/bin/python`, so the environment must be the one the main
+[README](../README.md) creates, at `.venv` in the repository root (activating it is not needed).
 
 ## Circuit lists
 

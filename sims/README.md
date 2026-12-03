@@ -7,11 +7,11 @@ choices behind them and their status are in
 
 | Folder or file | Contents |
 |---|---|
-| `experiments/` | one script per experiment; each samples, fits and writes `configs/fits/<experiment>_<noise>_<date>_<time>.yaml` |
+| `experiments/` | one script per experiment; each samples, fits and writes its fit to `configs/fits/` (see [Running](#running)) |
 | `results/` | raw counts (Stim/sinter CSV), one file per experiment, noise model and decoder; a rerun resumes from them |
 | `*.py` | circuits (memory, CNOT, gadgets, injection, distillation), noise model, decoders, fitting, sampling |
 | `run_*.sh` | background runners for whole series of experiments |
-| `tests/` | tests in the same levels as the estimator's |
+| `tests/` | tests in the same levels as the estimator's ([docs/testing.md](../docs/testing.md)) |
 
 ## Environment
 
@@ -32,7 +32,8 @@ The Selene cross-check (`selene_check.py`, `tests/external/test_selene.py`) need
 built the same way from `sims/requirements-selene.txt` into `.venv-selene`.
 
 Three experiments (injection with its published protocols, the in-place Y state, and cultivation) start
-from published Stim circuits. Download them once into `sims/external/`:
+from published Stim circuits. Download them once from Zenodo into `sims/external/` (about 140 MB,
+ignored by git):
 
 ```bash
 .venv-sims/bin/python -c "from sims import published; [published.fetch(n) for n in published.RECORDS]"
@@ -64,6 +65,14 @@ Run every command from the repository root:
 | `erasure` | the overhead factor of heralded erasures (ion loss) on memory |
 | `refresh` | whether a gate after skipped rounds needs a fresh round first |
 
+Each experiment writes its fit to `configs/fits/`, the folder the estimator reads with `--fits`:
+`cnot`, `ystate`, `erasure`, `interval` and `refresh` add a new timestamped file
+(`<experiment>_<noise>_<date>_<time>.yaml`; the estimator reads the newest), the others update
+`<experiment>_<noise>.yaml` in place. Those files ship with the package, so a rerun changes the fits
+your estimates use. Counts already in `results/` are reused, so rerunning with the same options gives
+the same fit (only the date and commit in the file change). `git diff configs/fits` shows what changed;
+`--fits-dir`, where an experiment has it, writes elsewhere.
+
 Each module's `--help` lists its options. `--noise` takes `uniform` or a hardware generation (`gen0`
 to `gen6`), whose error rates and times set the noise.
 
@@ -75,6 +84,6 @@ above.
 ## Tests
 
 ```bash
-.venv-sims/bin/python -m pytest sims/tests                          # L1-L3, about a minute
+.venv-sims/bin/python -m pytest sims/tests                          # unit, component, invariant: about a minute
 .venv-sims/bin/python -m pytest sims/tests -m "e2e or external"     # sampling, published circuits, Selene
 ```
